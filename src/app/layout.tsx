@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Figtree } from "next/font/google";
 import "./globals.css";
+import { InitialLoader } from "@/components/layout/initial-loader";
 import { cn } from "@/lib/utils";
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-sans' });
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", figtree.variable)}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-slate-900">
+        <InitialLoader />
         {children}
       </body>
     </html>
