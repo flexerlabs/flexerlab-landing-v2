@@ -58,11 +58,10 @@ export function LegalDocument({
                       <Link
                         href={link.href}
                         aria-current={isCurrent ? "page" : undefined}
-                        className={`text-[13.5px] transition-colors ${
-                          isCurrent
-                            ? "font-semibold text-[#1e47c2]"
-                            : "text-slate-600 hover:text-[#1e47c2]"
-                        }`}
+                        className={`text-[13.5px] transition-colors ${isCurrent
+                          ? "font-semibold text-[#1e47c2]"
+                          : "text-slate-600 hover:text-[#1e47c2]"
+                          }`}
                       >
                         {link.label}
                       </Link>

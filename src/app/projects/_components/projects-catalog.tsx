@@ -39,11 +39,10 @@ export function ProjectsCatalog() {
               type="button"
               aria-pressed={isActive}
               onClick={() => setSelected(category)}
-              className={`inline-flex min-h-10 items-center rounded-lg border px-4 text-[13.5px] font-medium transition-colors ${
-                isActive
-                  ? "border-[#1e47c2] bg-[#1e47c2] text-white"
-                  : "border-slate-300 bg-white text-slate-700 hover:border-[#1e47c2] hover:text-[#1e47c2]"
-              }`}
+              className={`inline-flex min-h-10 items-center rounded-lg border px-4 text-[13.5px] font-medium transition-colors ${isActive
+                ? "border-[#1e47c2] bg-[#1e47c2] text-white"
+                : "border-slate-300 bg-white text-slate-700 hover:border-[#1e47c2] hover:text-[#1e47c2]"
+                }`}
             >
               {category}
             </button>

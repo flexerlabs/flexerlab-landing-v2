@@ -75,9 +75,8 @@ export function FeaturesSection() {
                 <article
                   key={service.id}
                   data-reveal
-                  className={`flex flex-col justify-between gap-6 p-6 sm:p-8 ${
-                    index >= 2 ? "md:border-t md:border-slate-200/80" : ""
-                  }`}
+                  className={`flex flex-col justify-between gap-6 p-6 sm:p-8 ${index >= 2 ? "md:border-t md:border-slate-200/80" : ""
+                    }`}
                 >
                   <div className="flex flex-col gap-4">
                     <div className="flex items-center justify-between gap-4">
