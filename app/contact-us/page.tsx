@@ -1,0 +1,84 @@
+import { Suspense } from "react";
+import { SubpageShell } from "@/components/layout/subpage-shell";
+import { SITE_CONFIG } from "@/constants/site-config";
+import { ContactForm } from "./_components/contact-form";
+
+export default function ContactUsPage() {
+  return (
+    <SubpageShell
+      title="Start a conversation."
+      description="Tell us what you are building or modernizing. You will hear back directly from a senior engineer within one business day."
+    >
+      <section aria-label="Contact details and inquiry form">
+        <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
+          <div className="grid gap-12 border-x border-b border-slate-200/80 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
+            <div>
+              <Suspense
+                fallback={
+                  <div className="h-[520px] rounded-2xl border border-slate-200 bg-slate-50/50 p-6 text-[14px] text-slate-500">
+                    Loading inquiry form...
+                  </div>
+                }
+              >
+                <ContactForm />
+              </Suspense>
+            </div>
+
+            <aside
+              aria-label="Direct contact information"
+              className="flex flex-col gap-8 rounded-2xl border border-slate-200/90 bg-slate-50/50 p-6 sm:p-8 lg:self-start"
+            >
+              <div>
+                <h2 className="text-[16px] font-semibold text-slate-950">
+                  Direct channels
+                </h2>
+                <dl className="mt-4 flex flex-col gap-4 text-[14.5px]">
+                  <div>
+                    <dt className="text-[12.5px] font-medium text-slate-500">
+                      Email
+                    </dt>
+                    <dd className="mt-0.5">
+                      <a
+                        href={`mailto:${SITE_CONFIG.email}`}
+                        className="font-semibold text-[#1e47c2] underline-offset-4 hover:underline"
+                      >
+                        {SITE_CONFIG.email}
+                      </a>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[12.5px] font-medium text-slate-500">
+                      Response window
+                    </dt>
+                    <dd className="mt-0.5 text-slate-800">
+                      {SITE_CONFIG.responseTime}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[12.5px] font-medium text-slate-500">
+                      Operating hubs
+                    </dt>
+                    <dd className="mt-0.5 text-slate-800">
+                      {SITE_CONFIG.location}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="border-t border-slate-200/80 pt-6">
+                <h3 className="text-[14px] font-semibold text-slate-950">
+                  What happens next
+                </h3>
+                <ol className="mt-3 flex flex-col gap-2.5 text-[14px] leading-[1.55] text-slate-600">
+                  <li>1. We review your brief and current architecture.</li>
+                  <li>2. We schedule a 30-minute technical alignment call.</li>
+                  <li>3. You receive a scoped milestone plan within 48 hours.</li>
+                </ol>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </SubpageShell>
+  );
+}
