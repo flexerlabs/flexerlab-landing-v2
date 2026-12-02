@@ -1,0 +1,68 @@
+{
+  "skills": {
+    "accessible-animation": {
+      "commit": "ed3a045192679b24d32090ee7a983871311ababd",
+      "computedHash": "396a43fbb461daa4cb93a2795910459ae96c82937f965906b2b84f2703aef76c",
+      "skillPath": "skills/accessible-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
+    },
+    "anatomy": {
+      "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "computedHash": "a9a04fcc6d8e5e8229657523b02779954821b31d630617cdb6457dfd34cd0993",
+      "skillPath": "SKILL.md",
+      "source": "wheresryan22/anatomy",
+      "sourceType": "github"
+    },
+    "anatomy-asset": {
+      "commit": "dcc6dcca54bae335412991013f5d5d0c46100d7d",
+      "computedHash": "ba1402f01e522b61cdae3b40266d89995803782c6e6afdadcf39cfdad920592d",
+      "skillPath": "skills/anatomy-asset/SKILL.md",
+      "source": "Teddarific/skills",
+      "sourceType": "github"
+    },
+    "awwwards-motion-study": {
+      "commit": "d32273727c6d882b639ec46b669d1e04343ffcf1",
+      "computedHash": "0f3f176ae00c3bbbe5a0fecdb1c7dd4baa7b5e7139a27cd6399e23ffc41d2f20",
+      "skillPath": "skills/awwwards-motion-study/SKILL.md",
+      "source": "INSANE0777/awwwards-skills",
+      "sourceType": "github"
+    },
+    "better-layout": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "computedHash": "1c413249d35f92934698279de5de3759ed1a5ec9b8c02f96a972fb0ecb83a95f",
+      "skillPath": "skills/better-layout/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "compact-landing": {
+      "commit": "1d79ea7832d16b88151ccf48e05d97014d139ebb",
+      "computedHash": "4d7cb8f14da42b25bf74b57ec2f50c181d4c82f5b43160ce253c1a92147791ba",
+      "skillPath": "skills/compact-landing/SKILL.md",
+      "source": "danielwh2/compact-landing-skill",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "migrate-radix-to-base": {
+      "commit": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      "computedHash": "7644de21e9aa533904def58c30f809ae6574c3cabc6396ab8b03dee751e8ffbe",
+      "skillPath": "skills/migrate-radix-to-base/SKILL.md",
+      "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    },
+    "shadcn": {
+      "commit": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      "computedHash": "388962d16c7a4f13aaeee0d8f128e50a87df8553d42ef7988c39c0e1c74a40e8",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
