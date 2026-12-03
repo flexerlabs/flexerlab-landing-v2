@@ -1,9 +1,9 @@
-import { SubpageShell } from "@/components/layout/subpage-shell";
+import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
 import { ProjectsCatalog } from "./_components/projects-catalog";
 
 export default function ProjectsPage() {
   return (
-    <SubpageShell
+    <SubpageWrapper
       title="Selected work and measurable outcomes."
       description="Production web platforms, design systems, and developer tools built in close partnership with product engineering teams."
     >
@@ -14,6 +14,6 @@ export default function ProjectsPage() {
           </div>
         </div>
       </section>
-    </SubpageShell>
+    </SubpageWrapper>
   );
 }

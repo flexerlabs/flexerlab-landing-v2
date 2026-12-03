@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -11,12 +12,22 @@ const NAV_LINKS = [
   { href: "/contact-us", label: "Contact" },
 ] as const;
 
-export function SiteHeader() {
+export function Header() {
   const pathname = usePathname();
   const menuId = useId();
   const headerRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 16);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -80,7 +91,11 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className="site-header relative z-30 border-b border-[var(--hero-rail)]"
+      className={`site-header fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 ${
+        isScrolled
+          ? "border-white/15 bg-[#173ca6]/82 shadow-[0_8px_24px_rgb(9,20,62,0.18)] backdrop-blur-md"
+          : "border-[var(--hero-rail)] bg-transparent"
+      }`}
     >
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         <div
@@ -91,7 +106,7 @@ export function SiteHeader() {
             href="/"
             className="inline-flex min-h-10 items-center gap-2.5 rounded-lg pe-2 text-white"
           >
-            <svg
+            {/* <svg
               width="24"
               height="24"
               viewBox="0 0 24 24"
@@ -110,7 +125,8 @@ export function SiteHeader() {
                 d="M12 7.5 16.5 10v4.5L12 17l-4.5-2.5V10L12 7.5Z"
                 fill="#ffffff"
               />
-            </svg>
+            </svg> */}
+            <Image src="/logo/logo.png" alt="logo" width={25} height={25}/> 
             <span className="text-[17px] font-semibold tracking-[-0.02em] text-white">
               FlexerLabs
             </span>

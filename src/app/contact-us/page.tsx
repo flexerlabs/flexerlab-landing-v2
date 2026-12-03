@@ -1,11 +1,11 @@
 import { Suspense } from "react";
-import { SubpageShell } from "@/components/layout/subpage-shell";
+import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
 import { SITE_CONFIG } from "@/constants/site-config";
 import { ContactForm } from "./_components/contact-form";
 
 export default function ContactUsPage() {
   return (
-    <SubpageShell
+    <SubpageWrapper
       title="Start a conversation."
       description="Tell us what you are building or modernizing. You will hear back directly from a senior engineer within one business day."
     >
@@ -79,6 +79,6 @@ export default function ContactUsPage() {
           </div>
         </div>
       </section>
-    </SubpageShell>
+    </SubpageWrapper>
   );
 }

@@ -258,6 +258,21 @@ body {
   display: none;
 }
 
+.site-header.is-scrolled.is-wide .site-menu a {
+  color: #334155;
+}
+
+.site-header.is-scrolled.is-wide .site-menu a:hover {
+  background-color: rgb(30 71 194 / 0.08);
+  color: #1e47c2;
+}
+
+.site-header.is-scrolled.is-wide .site-menu a[aria-current="page"] {
+  background-color: rgb(30 71 194 / 0.1);
+  color: #1e47c2;
+  text-decoration-color: #1e47c2;
+}
+
 /* Hero CTA subtle tactile compression & hover */
 .cta-primary {
   transition:

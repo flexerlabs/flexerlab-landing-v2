@@ -1,41 +1,39 @@
 import type { ReactNode } from "react";
-import { SiteHeader } from "@/app/(home)/_components/site-header";
-import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 
-interface SubpageShellProps {
+interface SubpageWrapperProps {
   title: string;
   description: string;
   children: ReactNode;
 }
 
-export function SubpageShell({
+export function SubpageWrapper({
   title,
   description,
   children,
-}: SubpageShellProps) {
+}: SubpageWrapperProps) {
   return (
     <div className="flex min-h-full flex-1 flex-col bg-white">
       <div className="hero-stage relative overflow-x-clip text-white">
-        <a href="#main-heading" className="skip-link">
-          Skip to main content
-        </a>
-        <SiteHeader />
+        
+        <Header />
 
         <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
-          <div className="relative border-x border-[var(--hero-rail)] px-5 py-12 sm:px-8 sm:py-16">
+          <div className="relative border-x border-[var(--hero-rail)] px-5 pt-28 pb-12 sm:px-8 sm:pt-32 sm:pb-16">
             <div
               aria-hidden="true"
               className="hero-dot-matrix pointer-events-none absolute inset-0 opacity-50"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 start-0 flex size-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center text-[13px] leading-none font-light text-[var(--hero-cross)] select-none"
+              className="pointer-events-none absolute top-16 start-0 flex size-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center text-[13px] leading-none font-light text-[var(--hero-cross)] select-none"
             >
               +
             </span>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 start-full flex size-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center text-[13px] leading-none font-light text-[var(--hero-cross)] select-none"
+              className="pointer-events-none absolute top-16 start-full flex size-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center text-[13px] leading-none font-light text-[var(--hero-cross)] select-none"
             >
               +
             </span>

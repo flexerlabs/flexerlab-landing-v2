@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SubpageShell } from "@/components/layout/subpage-shell";
+import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
 import { LEGAL_NAV_LINKS, SITE_CONFIG } from "@/constants/site-config";
 
 export interface LegalSection {
@@ -24,7 +24,7 @@ export function LegalDocument({
   sections,
 }: LegalDocumentProps) {
   return (
-    <SubpageShell title={title} description={description}>
+    <SubpageWrapper title={title} description={description}>
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         <div className="grid gap-12 border-x border-b border-slate-200/80 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
           <aside className="flex flex-col gap-8 lg:sticky lg:top-24 lg:self-start">
@@ -108,6 +108,6 @@ export function LegalDocument({
           </article>
         </div>
       </div>
-    </SubpageShell>
+    </SubpageWrapper>
   );
 }

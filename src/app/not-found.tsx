@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { SubpageShell } from "@/components/layout/subpage-shell";
+import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
 
 export default function NotFound() {
   return (
-    <SubpageShell
+    <SubpageWrapper
       title="Page not found."
       description="The route you requested does not exist or may have moved."
     >
@@ -25,6 +25,6 @@ export default function NotFound() {
           </div>
         </div>
       </div>
-    </SubpageShell>
+    </SubpageWrapper>
   );
 }

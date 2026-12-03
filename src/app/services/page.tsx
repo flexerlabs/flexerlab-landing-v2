@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { SubpageShell } from "@/components/layout/subpage-shell";
+import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
 import { SERVICES_DATA } from "@/constants/site-config";
 
 const PROCESS_STEPS = [
@@ -32,7 +32,7 @@ const PROCESS_STEPS = [
 
 export default function ServicesPage() {
   return (
-    <SubpageShell
+    <SubpageWrapper
       title="Engineering services built around clarity."
       description="We partner with product and platform teams to ship dependable web applications, design systems, and internal developer tooling."
     >
@@ -161,6 +161,6 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-    </SubpageShell>
+    </SubpageWrapper>
   );
 }

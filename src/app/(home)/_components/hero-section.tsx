@@ -22,10 +22,10 @@ export function HeroSection() {
             className="hero-dot-matrix pointer-events-none absolute inset-0 opacity-65"
           />
 
-          <Crosshair className="top-0 start-0" />
-          <Crosshair className="top-0 start-full" />
+          <Crosshair className="top-16 start-0" />
+          <Crosshair className="top-16 start-full" />
 
-          <div className="relative z-10 mx-auto flex max-w-[740px] flex-col items-center px-4 pt-12 pb-6 text-center sm:pt-16 sm:pb-8">
+          <div className="relative z-10 mx-auto flex max-w-[740px] flex-col items-center px-4 pt-28 pb-6 text-center sm:pt-32 sm:pb-8">
             <Link
               href="/projects"
               style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
