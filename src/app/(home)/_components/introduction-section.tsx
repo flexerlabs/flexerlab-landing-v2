@@ -49,10 +49,10 @@ export function IntroductionSection() {
                   data-reveal
                   className="py-6 first:pt-6 lg:first:pt-0 last:pb-0"
                 >
-                  <h3 className="text-[16px] font-semibold tracking-[-0.01em] text-slate-950">
+                  <h3 className="text-[16.5px] font-semibold tracking-[-0.01em] text-slate-950 lg:text-[17.5px]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 max-w-[52ch] text-[14.5px] leading-[1.6] text-slate-600">
+                  <p className="mt-2 max-w-[52ch] text-[15px] leading-[1.6] text-slate-600 lg:text-[16px]">
                     {item.detail}
                   </p>
                 </div>

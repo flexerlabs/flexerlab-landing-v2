@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { FAQ_DATA } from "@/constants/site-config";
+import { FAQ_DATA } from "@/data/data";
 
 export function FaqSection() {
   const listRef = useRef<HTMLDivElement>(null);
@@ -46,7 +46,7 @@ export function FaqSection() {
                 type="button"
                 aria-expanded={allExpanded}
                 onClick={handleToggleAll}
-                className="mt-2 inline-flex min-h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-[13.5px] font-medium text-slate-900 transition-colors hover:border-[#1e47c2] hover:text-[#1e47c2]"
+                className="mt-2 inline-flex min-h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-[14px] font-medium text-slate-900 transition-colors hover:border-[#1e47c2] hover:text-[#1e47c2] lg:text-[15px]"
               >
                 {allExpanded ? "Collapse all" : "Expand all"}
               </button>
@@ -63,10 +63,10 @@ export function FaqSection() {
                   onToggle={syncExpandedState}
                   className="group"
                 >
-                  <summary className="text-[16px] font-semibold tracking-[-0.01em] text-slate-950 transition-colors hover:text-[#1e47c2]">
+                  <summary className="text-[16px] font-semibold tracking-[-0.01em] text-slate-950 transition-colors hover:text-[#1e47c2] lg:text-[17px]">
                     <span>{item.question}</span>
                   </summary>
-                  <div className="pb-5 ps-8 pe-2 text-[15px] leading-[1.65] text-slate-600">
+                  <div className="pb-5 ps-8 pe-2 text-[15px] leading-[1.65] text-slate-600 lg:text-[16px]">
                     <p className="max-w-[62ch]">{item.answer}</p>
                   </div>
                 </details>

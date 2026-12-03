@@ -29,9 +29,9 @@ export function HeroSection() {
             <Link
               href="/projects"
               style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
-              className="hero-reveal inline-flex min-h-9 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[13px] font-medium text-white transition-colors hover:bg-white/15"
+              className="hero-reveal inline-flex min-h-9 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-[13.5px] font-medium text-white transition-colors hover:bg-white/15 lg:text-[14.5px]"
             >
-              <span className="rounded-full bg-[var(--accent-sun)] px-2 py-0.5 text-[11px] font-semibold text-slate-950">
+              <span className="rounded-full bg-[var(--accent-sun)] px-2.5 py-0.5 text-[12px] font-semibold text-slate-950 lg:text-[12.5px]">
                 New
               </span>
               <span>Systems engineered to ship</span>
@@ -107,7 +107,7 @@ export function HeroSection() {
 
       <div className="bg-white text-slate-900">
         <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-x border-b border-slate-200/80 px-5 py-5 text-[13.5px] text-slate-600 sm:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-x border-b border-slate-200/80 px-5 py-5 text-[14px] text-slate-600 sm:px-8 lg:text-[15px]">
             <p className="font-medium text-slate-900">
               Focused product engineering, built to stay maintainable.
             </p>

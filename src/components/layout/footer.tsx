@@ -3,7 +3,7 @@ import {
   LEGAL_NAV_LINKS,
   PRIMARY_NAV_LINKS,
   SITE_CONFIG,
-} from "@/constants/site-config";
+} from "@/data/data";
 
 export function Footer() {
   return (
@@ -41,16 +41,16 @@ export function Footer() {
                   {SITE_CONFIG.name}
                 </span>
               </Link>
-              <p className="max-w-[38ch] text-[14.5px] leading-[1.6] text-slate-600">
+              <p className="max-w-[38ch] text-[15px] leading-[1.6] text-slate-600 lg:text-[15.5px]">
                 {SITE_CONFIG.description}
               </p>
-              <p className="text-[13px] text-slate-500">
+              <p className="text-[13.5px] text-slate-500 lg:text-[14.5px]">
                 {SITE_CONFIG.location}
               </p>
             </div>
 
             <nav aria-label="Footer navigation" className="flex flex-col gap-3">
-              <h2 className="text-[13px] font-semibold text-slate-950">
+              <h2 className="text-[13.5px] font-semibold text-slate-950 lg:text-[14.5px]">
                 Company
               </h2>
               <ul className="flex flex-col gap-2">
@@ -58,7 +58,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex min-h-8 items-center text-[14px] text-slate-600 transition-colors hover:text-[#1e47c2]"
+                      className="inline-flex min-h-8 items-center text-[14.5px] text-slate-600 transition-colors hover:text-[#1e47c2] lg:text-[15px]"
                     >
                       {link.label}
                     </Link>
@@ -68,7 +68,7 @@ export function Footer() {
             </nav>
 
             <nav aria-label="Legal navigation" className="flex flex-col gap-3">
-              <h2 className="text-[13px] font-semibold text-slate-950">
+              <h2 className="text-[13.5px] font-semibold text-slate-950 lg:text-[14.5px]">
                 Legal
               </h2>
               <ul className="flex flex-col gap-2">
@@ -76,7 +76,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex min-h-8 items-center text-[14px] text-slate-600 transition-colors hover:text-[#1e47c2]"
+                      className="inline-flex min-h-8 items-center text-[14.5px] text-slate-600 transition-colors hover:text-[#1e47c2] lg:text-[15px]"
                     >
                       {link.label}
                     </Link>
@@ -86,7 +86,7 @@ export function Footer() {
             </nav>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-6 text-[13px] text-slate-500">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-6 text-[13.5px] text-slate-500 lg:text-[14.5px]">
             <p>
               &copy; {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}. All rights
               reserved.

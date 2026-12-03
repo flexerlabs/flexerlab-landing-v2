@@ -4,13 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-
-const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/projects", label: "Projects" },
-  { href: "/contact-us", label: "Contact" },
-] as const;
+import { PRIMARY_NAV_LINKS as NAV_LINKS } from "@/data/data";
 
 export function Header() {
   const pathname = usePathname();
@@ -165,7 +159,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       aria-current={isCurrent ? "page" : undefined}
-                      className={`inline-flex min-h-10 w-full items-center rounded-lg px-3.5 text-[14px] font-medium transition-colors ${
+                      className={`inline-flex min-h-10 w-full items-center rounded-lg px-3.5 text-[14.5px] font-medium transition-colors lg:text-[15px] ${
                         isCurrent
                           ? "bg-white/18 text-white underline decoration-[var(--accent-sun)] decoration-2 underline-offset-4"
                           : "text-[var(--ink-muted-on-blue)] hover:bg-white/10 hover:text-white"
@@ -182,13 +176,13 @@ export function Header() {
           <div className="flex items-center gap-2.5">
             <Link
               href="/projects"
-              className="cta-secondary hidden min-h-10 items-center rounded-lg border border-white/25 bg-white/10 px-3.5 text-[13.5px] font-medium text-white sm:inline-flex"
+              className="cta-secondary hidden min-h-10 items-center rounded-lg border border-white/25 bg-white/10 px-3.5 text-[14px] font-medium text-white sm:inline-flex lg:text-[14.5px]"
             >
               Explore Work
             </Link>
             <Link
               href="/contact-us"
-              className="cta-primary inline-flex min-h-10 items-center rounded-lg bg-white px-4 text-[13.5px] font-semibold text-slate-950 shadow-sm"
+              className="cta-primary inline-flex min-h-10 items-center rounded-lg bg-white px-4 text-[14px] font-semibold text-slate-950 shadow-sm lg:text-[14.5px]"
             >
               Book a Call
             </Link>

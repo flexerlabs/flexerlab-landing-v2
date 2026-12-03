@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
-import { SITE_CONFIG } from "@/constants/site-config";
+import { CONTACT_DETAILS } from "@/data/data";
 import { ContactForm } from "./_components/contact-form";
 
 export default function ContactUsPage() {
@@ -32,47 +32,49 @@ export default function ContactUsPage() {
                 <h2 className="text-[16px] font-semibold text-slate-950">
                   Direct channels
                 </h2>
-                <dl className="mt-4 flex flex-col gap-4 text-[14.5px]">
+                <dl className="mt-4 flex flex-col gap-4 text-[15px] lg:text-[15.5px]">
                   <div>
-                    <dt className="text-[12.5px] font-medium text-slate-500">
+                    <dt className="text-[13px] font-medium text-slate-500 lg:text-[13.5px]">
                       Email
                     </dt>
                     <dd className="mt-0.5">
                       <a
-                        href={`mailto:${SITE_CONFIG.email}`}
+                        href={`mailto:${CONTACT_DETAILS.email}`}
                         className="font-semibold text-[#1e47c2] underline-offset-4 hover:underline"
                       >
-                        {SITE_CONFIG.email}
+                        {CONTACT_DETAILS.email}
                       </a>
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[12.5px] font-medium text-slate-500">
+                    <dt className="text-[13px] font-medium text-slate-500 lg:text-[13.5px]">
                       Response window
                     </dt>
                     <dd className="mt-0.5 text-slate-800">
-                      {SITE_CONFIG.responseTime}
+                      {CONTACT_DETAILS.responseTime}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[12.5px] font-medium text-slate-500">
+                    <dt className="text-[13px] font-medium text-slate-500 lg:text-[13.5px]">
                       Operating hubs
                     </dt>
                     <dd className="mt-0.5 text-slate-800">
-                      {SITE_CONFIG.location}
+                      {CONTACT_DETAILS.location}
                     </dd>
                   </div>
                 </dl>
               </div>
 
               <div className="border-t border-slate-200/80 pt-6">
-                <h3 className="text-[14px] font-semibold text-slate-950">
+                <h3 className="text-[14.5px] font-semibold text-slate-950 lg:text-[15.5px]">
                   What happens next
                 </h3>
-                <ol className="mt-3 flex flex-col gap-2.5 text-[14px] leading-[1.55] text-slate-600">
-                  <li>1. We review your brief and current architecture.</li>
-                  <li>2. We schedule a 30-minute technical alignment call.</li>
-                  <li>3. You receive a scoped milestone plan within 48 hours.</li>
+                <ol className="mt-3 flex flex-col gap-2.5 text-[14.5px] leading-[1.55] text-slate-600 lg:text-[15px]">
+                  {CONTACT_DETAILS.nextSteps.map((step, index) => (
+                    <li key={step}>
+                      {index + 1}. {step}
+                    </li>
+                  ))}
                 </ol>
               </div>
             </aside>

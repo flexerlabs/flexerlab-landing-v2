@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", figtree.variable)}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-slate-900">
-        <InitialLoader />
+        {/* <InitialLoader /> */}
         {children}
         
       </body>

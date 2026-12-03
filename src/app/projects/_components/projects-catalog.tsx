@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { PROJECTS_DATA, type ProjectCaseStudy } from "@/constants/site-config";
+import { PROJECTS_DATA, type ProjectCaseStudy } from "@/data/data";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const CATEGORIES = [
@@ -63,7 +63,7 @@ export function ProjectsCatalog() {
               className="flex flex-col justify-between gap-6 rounded-2xl border border-slate-200/90 bg-slate-50/50 p-6 sm:p-8"
             >
               <div className="flex flex-col gap-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-slate-500">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[13.5px] text-slate-500 lg:text-[14.5px]">
                   <span className="rounded-md border border-slate-200 bg-white px-2.5 py-0.5 font-medium text-slate-800">
                     {project.category}
                   </span>
@@ -76,11 +76,11 @@ export function ProjectsCatalog() {
                   {project.title}
                 </h2>
 
-                <p className="text-[15px] leading-[1.6] text-slate-600">
+                <p className="text-[15.5px] leading-[1.6] text-slate-600 lg:text-[16px]">
                   {project.summary}
                 </p>
 
-                <p className="text-[14px] font-medium text-slate-900">
+                <p className="text-[14.5px] font-medium text-slate-900 lg:text-[15.5px]">
                   Outcome: {project.outcome}
                 </p>
               </div>
@@ -89,10 +89,10 @@ export function ProjectsCatalog() {
                 <dl className="grid grid-cols-3 gap-3">
                   {project.metrics.map((metric) => (
                     <div key={metric.label}>
-                      <dt className="text-[12px] text-slate-500">
+                      <dt className="text-[12.5px] text-slate-500 lg:text-[13.5px]">
                         {metric.label}
                       </dt>
-                      <dd className="mt-0.5 font-mono text-[14.5px] font-semibold text-slate-950">
+                      <dd className="mt-0.5 font-mono text-[15px] font-semibold text-slate-950 lg:text-[16px]">
                         {metric.value}
                       </dd>
                     </div>
@@ -104,7 +104,7 @@ export function ProjectsCatalog() {
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md bg-slate-200/65 px-2 py-0.5 font-mono text-[12px] text-slate-700"
+                        className="rounded-md bg-slate-200/65 px-2.5 py-0.5 font-mono text-[12.5px] text-slate-700 lg:text-[13px]"
                       >
                         {tech}
                       </span>
@@ -112,7 +112,7 @@ export function ProjectsCatalog() {
                   </div>
                   <Link
                     href={`/contact-us?topic=${encodeURIComponent(`Similar to ${project.title}`)}`}
-                    className="inline-flex min-h-9 items-center text-[13.5px] font-semibold text-[#1e47c2] underline-offset-4 hover:underline"
+                    className="inline-flex min-h-9 items-center text-[14px] font-semibold text-[#1e47c2] underline-offset-4 hover:underline lg:text-[14.5px]"
                   >
                     Inquire about similar work
                   </Link>

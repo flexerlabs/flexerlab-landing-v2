@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Loading() {
   return (
     <div
@@ -28,7 +30,7 @@ export default function Loading() {
 
           <div className="relative z-10 flex flex-col items-center gap-6 text-center">
             <div className="relative flex size-14 items-center justify-center rounded-2xl border border-white/25 bg-white/10 shadow-[0_14px_34px_rgb(9,20,62,0.28)]">
-              <svg
+              {/* <svg
                 width="28"
                 height="28"
                 viewBox="0 0 24 24"
@@ -47,7 +49,8 @@ export default function Loading() {
                   d="M12 7.5 16.5 10v4.5L12 17l-4.5-2.5V10L12 7.5Z"
                   fill="#ffffff"
                 />
-              </svg>
+              </svg> */}
+              <Image src="/logo/logo.png" alt="logo" width={25} height={25}/> 
             </div>
 
             <div className="flex flex-col items-center gap-2">

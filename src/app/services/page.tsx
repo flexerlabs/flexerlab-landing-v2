@@ -1,34 +1,7 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
-import { SERVICES_DATA } from "@/constants/site-config";
-
-const PROCESS_STEPS = [
-  {
-    step: "01",
-    title: "Architecture & Scope",
-    description:
-      "We audit your current system or product brief, define typed boundaries, and lock in clear milestone deliverables.",
-  },
-  {
-    step: "02",
-    title: "Foundation & Primitives",
-    description:
-      "Design tokens, accessible UI primitives, and core data models are established early so features compose cleanly.",
-  },
-  {
-    step: "03",
-    title: "Iterative Shipping",
-    description:
-      "Weekly pull requests directly in your repository with strict TypeScript checks, Lighthouse verification, and review.",
-  },
-  {
-    step: "04",
-    title: "Documentation & Handoff",
-    description:
-      "Your engineers inherit readable code, component docs, and zero-surprise operational runbooks.",
-  },
-] as const;
+import { PROCESS_STEPS, SERVICES_DATA } from "@/data/data";
 
 export default function ServicesPage() {
   return (
@@ -52,16 +25,16 @@ export default function ServicesPage() {
                   className="grid gap-8 py-10 first:pt-0 last:pb-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12"
                 >
                   <div className="flex flex-col gap-3">
-                    <span className="font-mono text-[12.5px] font-medium text-[#1e47c2]">
+                    <span className="font-mono text-[13px] font-medium text-[#1e47c2] lg:text-[14px]">
                       Typical timeline: {service.timeline}
                     </span>
                     <h3 className="text-[clamp(1.35rem,2.4vw,1.75rem)] leading-[1.2] font-semibold tracking-[-0.02em] text-slate-950">
                       {service.title}
                     </h3>
-                    <p className="max-w-[48ch] text-[15.5px] leading-[1.65] text-slate-600">
+                    <p className="max-w-[48ch] text-[15.5px] leading-[1.65] text-slate-600 lg:text-[16.5px]">
                       {service.summary}
                     </p>
-                    <p className="mt-1 text-[14px] text-slate-500">
+                    <p className="mt-1 text-[14.5px] text-slate-500 lg:text-[15.5px]">
                       <span className="font-medium text-slate-800">
                         Best suited for:
                       </span>{" "}
@@ -70,10 +43,10 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="rounded-xl border border-slate-200/90 bg-slate-50/60 p-6">
-                    <h4 className="text-[13px] font-semibold text-slate-950">
+                    <h4 className="text-[13.5px] font-semibold text-slate-950 lg:text-[14.5px]">
                       Included deliverables
                     </h4>
-                    <ul className="mt-4 flex flex-col gap-3 text-[14.5px] text-slate-700">
+                    <ul className="mt-4 flex flex-col gap-3 text-[14.5px] text-slate-700 lg:text-[15.5px]">
                       {service.deliverables.map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
                           <span
@@ -87,7 +60,7 @@ export default function ServicesPage() {
                     <div className="mt-6 border-t border-slate-200/80 pt-4">
                       <Link
                         href={`/contact-us?topic=${encodeURIComponent(service.title)}`}
-                        className="inline-flex min-h-9 items-center text-[14px] font-semibold text-[#1e47c2] underline-offset-4 hover:underline"
+                        className="inline-flex min-h-9 items-center text-[14.5px] font-semibold text-[#1e47c2] underline-offset-4 hover:underline lg:text-[15px]"
                       >
                         Discuss {service.title.toLowerCase()}
                       </Link>
@@ -124,13 +97,13 @@ export default function ServicesPage() {
                     data-reveal
                     className="flex flex-col gap-3 rounded-xl border border-slate-200/90 bg-slate-50/50 p-5"
                   >
-                    <span className="font-mono text-[13px] font-semibold text-[#1e47c2]">
+                    <span className="font-mono text-[13.5px] font-semibold text-[#1e47c2] lg:text-[14px]">
                       {item.step}
                     </span>
-                    <h3 className="text-[16px] font-semibold text-slate-950">
+                    <h3 className="text-[16.5px] font-semibold text-slate-950 lg:text-[17.5px]">
                       {item.title}
                     </h3>
-                    <p className="text-[14px] leading-[1.6] text-slate-600">
+                    <p className="text-[14.5px] leading-[1.6] text-slate-600 lg:text-[15.5px]">
                       {item.description}
                     </p>
                   </li>

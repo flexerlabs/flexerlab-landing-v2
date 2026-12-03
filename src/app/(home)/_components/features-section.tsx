@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { SERVICES_DATA } from "@/constants/site-config";
+import { SERVICES_DATA } from "@/data/data";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const SERVICE_ICONS: Record<string, React.ReactNode> = {
@@ -83,20 +83,20 @@ export function FeaturesSection() {
                       <span className="inline-flex size-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#1e47c2]">
                         {SERVICE_ICONS[service.id]}
                       </span>
-                      <span className="font-mono text-[12.5px] text-slate-500">
+                      <span className="font-mono text-[13px] text-slate-500 lg:text-[14px]">
                         {service.timeline}
                       </span>
                     </div>
 
-                    <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-slate-950">
+                    <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-slate-950 lg:text-[20px]">
                       {service.title}
                     </h3>
 
-                    <p className="max-w-[46ch] text-[14.5px] leading-[1.6] text-slate-600">
+                    <p className="max-w-[46ch] text-[15px] leading-[1.6] text-slate-600 lg:text-[16px]">
                       {service.summary}
                     </p>
 
-                    <ul className="mt-1 flex flex-col gap-2 text-[13.5px] text-slate-700">
+                    <ul className="mt-1 flex flex-col gap-2 text-[14px] text-slate-700 lg:text-[15px]">
                       {service.deliverables.slice(0, 3).map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
                           <span
@@ -116,7 +116,7 @@ export function FeaturesSection() {
                     >
                       <Link
                         href={`/services#${service.slug}`}
-                        className="inline-flex min-h-9 items-center text-[13.5px] font-semibold text-[#1e47c2] underline-offset-4 hover:underline"
+                        className="inline-flex min-h-9 items-center text-[14px] font-semibold text-[#1e47c2] underline-offset-4 hover:underline lg:text-[15px]"
                       >
                         View scope details
                       </Link>

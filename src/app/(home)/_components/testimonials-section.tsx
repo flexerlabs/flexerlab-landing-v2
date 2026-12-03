@@ -1,11 +1,5 @@
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { TESTIMONIALS_DATA } from "@/constants/site-config";
-
-const DELIVERY_STANDARDS = [
-  { label: "Core Web Vitals target", value: "90+ Lighthouse" },
-  { label: "Accessibility baseline", value: "WCAG 2.2 AA" },
-  { label: "Typical delivery window", value: "4–10 weeks" },
-] as const;
+import { DELIVERY_STANDARDS, TESTIMONIALS_DATA } from "@/data/data";
 
 export function TestimonialsSection() {
   return (
@@ -40,10 +34,10 @@ export function TestimonialsSection() {
                     &ldquo;{item.quote}&rdquo;
                   </blockquote>
                   <figcaption className="border-t border-slate-200/80 pt-4">
-                    <div className="text-[14px] font-semibold text-slate-950">
+                    <div className="text-[14.5px] font-semibold text-slate-950 lg:text-[15.5px]">
                       {item.author}
                     </div>
-                    <div className="text-[13px] text-slate-500">
+                    <div className="text-[13.5px] text-slate-500 lg:text-[14.5px]">
                       {item.role}, {item.company}
                     </div>
                   </figcaption>
@@ -57,7 +51,7 @@ export function TestimonialsSection() {
             >
               {DELIVERY_STANDARDS.map((stat) => (
                 <div key={stat.label} className="px-6 py-5">
-                  <dt className="text-[13px] text-slate-500">{stat.label}</dt>
+                  <dt className="text-[13.5px] text-slate-500 lg:text-[14.5px]">{stat.label}</dt>
                   <dd className="mt-1 font-mono text-[20px] font-semibold tracking-[-0.02em] text-slate-950">
                     {stat.value}
                   </dd>

@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { CONTACT_FORM_OPTIONS } from "@/data/data";
 
 const contactSchema = z.object({
   fullName: z
@@ -30,19 +31,9 @@ const contactSchema = z.object({
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
-const SERVICE_OPTIONS = [
-  "Web Platforms & Applications",
-  "Design Systems & UI Architecture",
-  "Developer Tooling & Internal Systems",
-  "Performance & Accessibility Audits",
-  "General Technical Advisory",
-] as const;
+const SERVICE_OPTIONS = CONTACT_FORM_OPTIONS.serviceScopes;
 
-const TIMELINE_OPTIONS = [
-  "Immediate (within 2 weeks)",
-  "This quarter (1–3 months)",
-  "Exploratory / planning ahead",
-] as const;
+const TIMELINE_OPTIONS = CONTACT_FORM_OPTIONS.timelines;
 
 export function ContactForm() {
   const searchParams = useSearchParams();

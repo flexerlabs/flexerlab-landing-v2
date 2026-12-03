@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { PROJECTS_DATA } from "@/constants/site-config";
+import { PROJECTS_DATA } from "@/data/data";
 
 export function ShowcaseSection() {
-  const featured = PROJECTS_DATA.slice(0, 3);
+  const featured = PROJECTS_DATA.filter((project) => project.featured);
 
   return (
     <section
@@ -45,7 +45,7 @@ export function ShowcaseSection() {
                   className="grid gap-8 rounded-2xl border border-slate-200/90 bg-slate-50/50 p-6 sm:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center"
                 >
                   <div className="flex flex-col gap-4">
-                    <div className="flex flex-wrap items-center gap-3 text-[13px] text-slate-500">
+                    <div className="flex flex-wrap items-center gap-3 text-[13.5px] text-slate-500 lg:text-[14.5px]">
                       <span className="rounded-md border border-slate-200 bg-white px-2.5 py-0.5 font-medium text-slate-800">
                         {project.category}
                       </span>
@@ -57,11 +57,11 @@ export function ShowcaseSection() {
                       {project.title}
                     </h3>
 
-                    <p className="max-w-[56ch] text-[15px] leading-[1.6] text-slate-600">
+                    <p className="max-w-[56ch] text-[15.5px] leading-[1.6] text-slate-600 lg:text-[16px]">
                       {project.summary}
                     </p>
 
-                    <p className="text-[14px] font-medium text-slate-900">
+                    <p className="text-[14.5px] font-medium text-slate-900 lg:text-[15.5px]">
                       Outcome: {project.outcome}
                     </p>
 
@@ -69,7 +69,7 @@ export function ShowcaseSection() {
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-md bg-slate-200/65 px-2.5 py-1 font-mono text-[12px] text-slate-700"
+                          className="rounded-md bg-slate-200/65 px-2.5 py-1 font-mono text-[12.5px] text-slate-700 lg:text-[13.5px]"
                         >
                           {tech}
                         </span>
@@ -78,7 +78,7 @@ export function ShowcaseSection() {
                   </div>
 
                   <div className="rounded-xl border border-[#1e47c2]/15 bg-[#173ca6] p-6 text-white">
-                    <div className="flex items-center justify-between border-b border-white/15 pb-3 text-[12px] text-blue-100">
+                    <div className="flex items-center justify-between border-b border-white/15 pb-3 text-[12.5px] text-blue-100 lg:text-[13.5px]">
                       <span className="font-mono">
                         0{index + 1} / MEASURED IMPACT
                       </span>
@@ -93,7 +93,7 @@ export function ShowcaseSection() {
                           key={metric.label}
                           className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-3 last:border-b-0 last:pb-0 sm:flex-col sm:border-b-0 sm:pb-0 lg:flex-row lg:border-b lg:pb-3"
                         >
-                          <dt className="text-[13px] text-blue-100/90">
+                          <dt className="text-[13.5px] text-blue-100/90 lg:text-[14.5px]">
                             {metric.label}
                           </dt>
                           <dd className="font-mono text-[18px] font-semibold tracking-[-0.02em] text-white">
