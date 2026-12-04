@@ -26,4 +26,4 @@ export {
   type FaqCategory,
   type FaqItem,
   type ContactFormOptions,
-} from "@/data/data";
+} from "@/db/data";

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { PROJECTS_DATA } from "@/data/data";
+import { PROJECTS_DATA } from "@/db/data";
 
 export function ShowcaseSection() {
   const featured = PROJECTS_DATA.filter((project) => project.featured);

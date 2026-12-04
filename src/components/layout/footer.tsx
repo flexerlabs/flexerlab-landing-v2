@@ -3,7 +3,7 @@ import {
   LEGAL_NAV_LINKS,
   PRIMARY_NAV_LINKS,
   SITE_CONFIG,
-} from "@/data/data";
+} from "@/db/data";
 
 export function Footer() {
   return (

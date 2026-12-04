@@ -3,6 +3,9 @@ import { Geist, Geist_Mono, Figtree } from "next/font/google";
 import "./globals.css";
 import { InitialLoader } from "@/components/layout/initial-loader";
 import { cn } from "@/lib/utils";
+import { siteMetaData } from "@/db/site-data";
+import { GoogleTagManager } from '@next/third-parties/google'
+import { siteConfig } from "@/config/site.config";
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -16,11 +19,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "FlexerLabs — Modular Software & Product Engineering",
-  description:
-    "FlexerLabs designs and engineers dependable web platforms, developer systems, and digital products built to ship cleanly.",
-};
+export const metadata: Metadata = siteMetaData
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -29,9 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", figtree.variable)}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-slate-900">
-        {/* <InitialLoader /> */}
+        <InitialLoader />
         {children}
-        
+        {siteConfig.google.gtm && <GoogleTagManager gtmId={siteConfig.google.gtm} />}
       </body>
     </html>
   );

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { FAQ_DATA } from "@/data/data";
+import { FAQ_DATA } from "@/db/data";
 
 export function FaqSection() {
   const listRef = useRef<HTMLDivElement>(null);

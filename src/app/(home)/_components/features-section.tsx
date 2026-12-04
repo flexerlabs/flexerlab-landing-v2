@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { SERVICES_DATA } from "@/data/data";
+import { SERVICES_DATA } from "@/db/data";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const SERVICE_ICONS: Record<string, React.ReactNode> = {

@@ -1,5 +1,5 @@
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { DELIVERY_STANDARDS, TESTIMONIALS_DATA } from "@/data/data";
+import { DELIVERY_STANDARDS, TESTIMONIALS_DATA } from "@/db/data";
 
 export function TestimonialsSection() {
   return (
