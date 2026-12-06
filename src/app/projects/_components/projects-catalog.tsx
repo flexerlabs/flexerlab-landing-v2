@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { PROJECTS_DATA, type ProjectCaseStudy } from "@/data/data";
+import { PROJECTS_DATA, type ProjectCaseStudy } from "@/db/data";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const CATEGORIES = [

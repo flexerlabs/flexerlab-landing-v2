@@ -1,10 +1,7 @@
 import Link from "next/link";
-import {
-  LEGAL_NAV_LINKS,
-  PRIMARY_NAV_LINKS,
-  SITE_CONFIG,
-} from "@/data/data";
+
 import Image from "next/image";
+import { LEGAL_NAV_LINKS, PRIMARY_NAV_LINKS, SITE_CONFIG } from "@/db/data";
 
 export function Footer() {
   return (
@@ -17,7 +14,7 @@ export function Footer() {
                 href="/"
                 className="inline-flex w-fit items-center gap-2.5 rounded-lg text-slate-950"
               >
-                <Image src="/logo/logo.png" alt="FlexerLab" width={20} height={0} />
+                <Image src="/logo/logo.png" alt="FlexerLab" width={20} height={0} className="invert" />
                 {/* <svg
                   width="22"
                   height="22"

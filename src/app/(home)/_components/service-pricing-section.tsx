@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { SERVICE_PRICING_PLANS } from "@/data/data";
+import { SERVICE_PRICING_PLANS } from "@/db/data";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 function CheckIcon({ className }: { className?: string }) {

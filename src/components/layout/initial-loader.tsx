@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import Image from "next/image";
 
 const MIN_DISPLAY_MS = 650;
 const REDUCED_DISPLAY_MS = 200;
@@ -93,7 +94,8 @@ export function InitialLoader() {
                   }}
                   className="flex size-14 items-center justify-center rounded-2xl border border-white/25 bg-white/10 shadow-[0_14px_34px_rgb(9,20,62,0.28)]"
                 >
-                  <svg
+                  <Image src="/logo/logo.png" alt="logo" width={28} height={28} />
+                  {/* <svg
                     width="28"
                     height="28"
                     viewBox="0 0 24 24"
@@ -111,7 +113,7 @@ export function InitialLoader() {
                       d="M12 7.5 16.5 10v4.5L12 17l-4.5-2.5V10L12 7.5Z"
                       fill="#ffffff"
                     />
-                  </svg>
+                  </svg> */}
                 </motion.div>
 
                 <div className="flex flex-col items-center gap-1.5">

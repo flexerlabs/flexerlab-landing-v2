@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
-import { CONTACT_DETAILS } from "@/data/data";
+import { CONTACT_DETAILS } from "@/db/data";
 import { ContactForm } from "./_components/contact-form";
 
 export default function ContactUsPage() {

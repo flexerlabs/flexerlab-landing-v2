@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { PROJECTS_DATA } from "@/data/data";
+import { PROJECTS_DATA } from "@/db/data";
 
 export function ProjectsGridSection() {
   return (

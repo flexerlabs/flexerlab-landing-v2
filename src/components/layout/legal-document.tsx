@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
-import { LEGAL_NAV_LINKS, SITE_CONFIG } from "@/data/data";
+import { LEGAL_NAV_LINKS, SITE_CONFIG } from "@/db/data";
 
 export interface LegalSection {
   id: string;

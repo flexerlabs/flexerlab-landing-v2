@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { CONTACT_FORM_OPTIONS } from "@/data/data";
+import { CONTACT_FORM_OPTIONS } from "@/db/data";
 
 const contactSchema = z.object({
   fullName: z

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { SITE_CONFIG } from "@/data/data";
+import { SITE_CONFIG } from "@/db/data";
 
 export function LogoSection() {
   return (

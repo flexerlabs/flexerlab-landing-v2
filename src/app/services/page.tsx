@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
-import { PROCESS_STEPS, SERVICES_DATA } from "@/data/data";
+import { PROCESS_STEPS, SERVICES_DATA } from "@/db/data";
 
 export default function ServicesPage() {
   return (
