@@ -4,6 +4,7 @@ import {
   PRIMARY_NAV_LINKS,
   SITE_CONFIG,
 } from "@/data/data";
+import Image from "next/image";
 
 export function Footer() {
   return (
@@ -16,7 +17,8 @@ export function Footer() {
                 href="/"
                 className="inline-flex w-fit items-center gap-2.5 rounded-lg text-slate-950"
               >
-                <svg
+                <Image src="/logo/logo.png" alt="FlexerLab" width={20} height={0} />
+                {/* <svg
                   width="22"
                   height="22"
                   viewBox="0 0 24 24"
@@ -36,7 +38,7 @@ export function Footer() {
                     d="M12 7.5 16.5 10v4.5L12 17l-4.5-2.5V10L12 7.5Z"
                     fill="#1e47c2"
                   />
-                </svg>
+                </svg> */}
                 <span className="text-[16px] font-semibold tracking-[-0.02em] text-slate-950">
                   {SITE_CONFIG.name}
                 </span>

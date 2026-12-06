@@ -48,6 +48,21 @@ export interface ServiceItem {
   readonly engagementModel: string;
 }
 
+export interface ServicePricingPlan {
+  readonly id: string;
+  readonly slug: string;
+  readonly category: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly price: string;
+  readonly priceLabel: string;
+  readonly timeline: string;
+  readonly idealFor: string;
+  readonly deliverables: readonly string[];
+  readonly ctaLabel: string;
+  readonly featured: boolean;
+}
+
 export interface ProcessStep {
   readonly step: string;
   readonly title: string;
@@ -72,6 +87,8 @@ export interface ProjectCaseStudy {
   readonly category: ProjectCategory;
   readonly year: string;
   readonly featured: boolean;
+  readonly image: string;
+  readonly imageAlt: string;
   readonly summary: string;
   readonly outcome: string;
   readonly metrics: readonly ProjectMetric[];
@@ -246,6 +263,53 @@ export const SERVICES_DATA: ServiceItem[] = [
   },
 ];
 
+export const SERVICE_PRICING_PLANS: readonly ServicePricingPlan[] = [
+  {
+    id: "landing-page-website-planning",
+    slug: "landing-page-website-planning",
+    category: "Web Strategy & Build",
+    title: "Landing Page & Website Planning",
+    summary:
+      "End-to-end site planning, conversion-focused information architecture, and responsive Next.js implementation built for speed and clarity.",
+    price: "$2,400",
+    priceLabel: "Starting fixed scope",
+    timeline: "2–3 weeks",
+    idealFor:
+      "Founders and product teams launching a flagship site or product release.",
+    deliverables: [
+      "Sitemap, user-flow & section-by-section wireframe plan",
+      "Messaging hierarchy & conversion-ready layout architecture",
+      "Responsive Next.js & TypeScript build with clean motion",
+      "SEO metadata, Core Web Vitals & WCAG 2.2 AA polish",
+      "Full repository handoff ready for your team to edit",
+    ],
+    ctaLabel: "Plan Your Website",
+    featured: false,
+  },
+  {
+    id: "ai-automation-system",
+    slug: "ai-automation-system",
+    category: "Applied AI & Workflows",
+    title: "AI Automation System",
+    summary:
+      "Production-grade AI workflows, custom agents, and typed tool integrations engineered to eliminate manual bottlenecks reliably.",
+    price: "$4,800",
+    priceLabel: "Starting system build",
+    timeline: "3–6 weeks",
+    idealFor:
+      "Operations and growth teams automating intake, routing, and knowledge workflows.",
+    deliverables: [
+      "Workflow audit, orchestration blueprint & human-in-the-loop gates",
+      "Custom LLM agents, RAG pipelines & CRM / API connectors",
+      "Schema-validated outputs with deterministic fallback logic",
+      "Evaluation suite, usage guardrails & live observability",
+      "Operational runbooks & full infrastructure ownership",
+    ],
+    ctaLabel: "Scope AI Automation",
+    featured: true,
+  },
+];
+
 export const PROCESS_STEPS: readonly ProcessStep[] = [
   {
     step: "01",
@@ -282,6 +346,9 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
     category: "Web Platform",
     year: "2026",
     featured: true,
+    image: "/images/projects/meridian-cloud-console.jpg",
+    imageAlt:
+      "Meridian Cloud Console dashboard interface showing active nodes, 18 ms global latency, network throughput chart, and healthy multi-region indicators.",
     summary:
       "Re-architected a multi-region infrastructure control plane into a streaming Next.js App Router application with optimistic mutations and zero layout shift.",
     outcome:
@@ -301,6 +368,9 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
     category: "Design System",
     year: "2026",
     featured: true,
+    image: "/images/projects/kestrel-design-system.svg",
+    imageAlt:
+      "Kestrel Token and Component System board displaying semantic cobalt and slate color tokens, interactive Base UI primitives, and type scale specimens.",
     summary:
       "Unified four disparate product surfaces under a single semantic token architecture and 38 accessible UI primitives with automated contrast checks.",
     outcome:
@@ -320,6 +390,9 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
     category: "Developer Tooling",
     year: "2025",
     featured: true,
+    image: "/images/projects/vanguard-pipeline-studio.jpg",
+    imageAlt:
+      "Vanguard Schema and Pipeline Studio interface showing connected Ingest Source, Schema Validator, and Pipeline Output nodes beside a verified JSON schema panel.",
     summary:
       "Designed and built a visual schema diffing studio paired with a local-first CLI for validating distributed event contracts before deployment.",
     outcome:
@@ -339,6 +412,9 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
     category: "Web Platform",
     year: "2025",
     featured: false,
+    image: "/images/projects/northstar-api-docs.svg",
+    imageAlt:
+      "Northstar Interactive Documentation split-pane interface with endpoint navigation, request body schema parameters, and a live TypeScript API console.",
     summary:
       "Built a static-first API reference and interactive sandbox with instant client-side filtering, keyboard-first navigation, and live code generation.",
     outcome:
@@ -426,6 +502,7 @@ export const FAQ_DATA: FaqItem[] = [
 
 export const CONTACT_FORM_OPTIONS: ContactFormOptions = {
   serviceScopes: [
+    ...SERVICE_PRICING_PLANS.map((plan) => plan.title),
     ...SERVICES_DATA.map((service) => service.title),
     "General Technical Advisory",
   ],
@@ -444,6 +521,7 @@ export const DATABASE = {
     legal: LEGAL_NAV_LINKS,
   },
   services: SERVICES_DATA,
+  servicePricing: SERVICE_PRICING_PLANS,
   process: PROCESS_STEPS,
   projects: PROJECTS_DATA,
   testimonials: TESTIMONIALS_DATA,

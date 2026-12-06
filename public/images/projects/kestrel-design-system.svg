@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="kestrel-bg" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e6ecf5" />
+    </radialGradient>
+    <filter id="kestrel-shadow" x="180" y="60" width="1240" height="790" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="22" stdDeviation="28" flood-color="#0f172a" flood-opacity="0.12" />
+    </filter>
+    <clipPath id="kestrel-window-clip">
+      <rect x="240" y="100" width="1120" height="700" rx="20" />
+    </clipPath>
+  </defs>
+
+  <!-- Studio backdrop -->
+  <rect width="1600" height="900" fill="url(#kestrel-bg)" />
+
+  <!-- Floating window -->
+  <g filter="url(#kestrel-shadow)">
+    <rect x="240" y="100" width="1120" height="700" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  </g>
+
+  <g clip-path="url(#kestrel-window-clip)">
+    <!-- Top window bar -->
+    <rect x="240" y="100" width="1120" height="52" fill="#ffffff" />
+    <line x1="240" y1="152" x2="1360" y2="152" stroke="#e2e8f0" stroke-width="1" />
+    <circle cx="274" cy="126" r="6" fill="#ef4444" />
+    <circle cx="294" cy="126" r="6" fill="#f59e0b" />
+    <circle cx="314" cy="126" r="6" fill="#22c55e" />
+    <text x="800" y="131" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">Kestrel Token &amp; Component System</text>
+
+    <!-- Left sidebar -->
+    <rect x="240" y="152" width="248" height="648" fill="#f8fafc" />
+    <line x1="488" y1="152" x2="488" y2="800" stroke="#e2e8f0" stroke-width="1" />
+
+    <!-- Sidebar brand -->
+    <rect x="268" y="182" width="28" height="28" rx="7" fill="#1e47c2" />
+    <rect x="275" y="189" width="14" height="14" rx="3" fill="#ffffff" />
+    <text x="308" y="201" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Kestrel UI</text>
+
+    <!-- Sidebar nav -->
+    <rect x="264" y="238" width="200" height="36" rx="8" fill="#eef2ff" />
+    <text x="280" y="261" fill="#1e47c2" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Design Tokens</text>
+    <text x="280" y="305" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">Typography Scale</text>
+    <text x="280" y="345" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">Buttons &amp; Inputs</text>
+    <text x="280" y="385" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">Surface Elevation</text>
+    <text x="280" y="425" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">Motion Specs</text>
+    <text x="280" y="465" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">WCAG AA Contrast</text>
+
+    <!-- Sidebar footer metric -->
+    <rect x="268" y="692" width="192" height="76" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="284" y="720" fill="#64748b" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Adopted Primitives</text>
+    <text x="284" y="748" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">38 / 38</text>
+    <rect x="386" y="730" width="58" height="22" rx="11" fill="#dbeafe" />
+    <text x="415" y="745" text-anchor="middle" fill="#1e47c2" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">v2.4</text>
+
+    <!-- Main specimen header -->
+    <text x="532" y="206" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.4">Semantic Token Architecture</text>
+    <rect x="1174" y="182" width="142" height="32" rx="16" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+    <circle cx="1194" cy="198" r="4" fill="#1e47c2" />
+    <text x="1208" y="203" fill="#1e47c2" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">WCAG 2.2 AA</text>
+
+    <!-- Row 1: Color Tokens -->
+    <rect x="532" y="240" width="182" height="122" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.25" />
+    <rect x="546" y="254" width="154" height="58" rx="9" fill="#173ca6" />
+    <text x="548" y="333" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">cobalt-700</text>
+    <text x="548" y="350" fill="#64748b" font-family="ui-monospace, monospace" font-size="12">#173CA6</text>
+
+    <rect x="732" y="240" width="182" height="122" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.25" />
+    <rect x="746" y="254" width="154" height="58" rx="9" fill="#1e47c2" />
+    <text x="748" y="333" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">cobalt-600</text>
+    <text x="748" y="350" fill="#64748b" font-family="ui-monospace, monospace" font-size="12">#1E47C2</text>
+
+    <rect x="932" y="240" width="182" height="122" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.25" />
+    <rect x="946" y="254" width="154" height="58" rx="9" fill="#0f172a" />
+    <text x="948" y="333" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">ink-primary</text>
+    <text x="948" y="350" fill="#64748b" font-family="ui-monospace, monospace" font-size="12">#0F172A</text>
+
+    <rect x="1132" y="240" width="184" height="122" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.25" />
+    <rect x="1146" y="254" width="156" height="58" rx="9" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1" />
+    <text x="1148" y="333" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">surface-subtle</text>
+    <text x="1148" y="350" fill="#64748b" font-family="ui-monospace, monospace" font-size="12">#F1F5F9</text>
+
+    <!-- Row 2: Component Primitives & Typography -->
+    <rect x="532" y="388" width="382" height="380" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.25" />
+    <text x="560" y="424" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Interactive Primitives</text>
+    <text x="560" y="444" fill="#64748b" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">Base UI · Keyboard &amp; Focus-Visible</text>
+
+    <!-- Buttons -->
+    <rect x="560" y="472" width="144" height="44" rx="10" fill="#1e47c2" />
+    <text x="632" y="499" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Deploy Token</text>
+
+    <rect x="720" y="472" width="144" height="44" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" />
+    <text x="792" y="499" text-anchor="middle" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Inspect Diff</text>
+
+    <!-- Input with focus ring -->
+    <text x="560" y="550" fill="#334155" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="500">Token Namespace</text>
+    <rect x="557" y="561" width="332" height="46" rx="11" fill="none" stroke="#93c5fd" stroke-width="2" />
+    <rect x="560" y="564" width="326" height="40" rx="8" fill="#ffffff" stroke="#1e47c2" stroke-width="1.5" />
+    <text x="576" y="589" fill="#0f172a" font-family="ui-monospace, monospace" font-size="13">kestrel.surface.elevated</text>
+
+    <!-- Switches -->
+    <rect x="560" y="636" width="326" height="48" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+    <text x="578" y="665" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">Reduced Motion Gate</text>
+    <rect x="826" y="648" width="44" height="24" rx="12" fill="#1e47c2" />
+    <circle cx="858" cy="660" r="9" fill="#ffffff" />
+
+    <rect x="560" y="698" width="326" height="48" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+    <text x="578" y="727" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">Strict Contrast Audit</text>
+    <rect x="826" y="710" width="44" height="24" rx="12" fill="#1e47c2" />
+    <circle cx="858" cy="722" r="9" fill="#ffffff" />
+
+    <!-- Typography Specimen Card -->
+    <rect x="938" y="388" width="378" height="380" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.25" />
+    <text x="966" y="424" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Type Scale Specimen</text>
+    <text x="966" y="444" fill="#64748b" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">Figtree · Optical Tracking</text>
+
+    <line x1="966" y1="468" x2="1288" y2="468" stroke="#f1f5f9" stroke-width="1.5" />
+    <text x="966" y="514" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="34" font-weight="600" letter-spacing="-1">Display 40</text>
+    <text x="966" y="538" fill="#64748b" font-family="ui-monospace, monospace" font-size="12">line-height: 1.08 · tracking: -0.03em</text>
+
+    <line x1="966" y1="560" x2="1288" y2="560" stroke="#f1f5f9" stroke-width="1.5" />
+    <text x="966" y="598" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.4">Heading 24 Semibold</text>
+    <text x="966" y="620" fill="#64748b" font-family="ui-monospace, monospace" font-size="12">line-height: 1.20 · tracking: -0.02em</text>
+
+    <line x1="966" y1="642" x2="1288" y2="642" stroke="#f1f5f9" stroke-width="1.5" />
+    <text x="966" y="678" fill="#334155" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400">Body 16 — Built for high-density</text>
+    <text x="966" y="702" fill="#334155" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="400">financial dashboards and tables.</text>
+    <text x="966" y="730" fill="#64748b" font-family="ui-monospace, monospace" font-size="12">line-height: 1.60 · measure: 60ch</text>
+  </g>
+</svg>

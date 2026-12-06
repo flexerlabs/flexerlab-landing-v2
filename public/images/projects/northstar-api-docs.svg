@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="northstar-bg" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e6ecf5" />
+    </radialGradient>
+    <filter id="northstar-shadow" x="180" y="60" width="1240" height="790" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="22" stdDeviation="28" flood-color="#0f172a" flood-opacity="0.12" />
+    </filter>
+    <clipPath id="northstar-window-clip">
+      <rect x="240" y="100" width="1120" height="700" rx="20" />
+    </clipPath>
+  </defs>
+
+  <!-- Studio backdrop -->
+  <rect width="1600" height="900" fill="url(#northstar-bg)" />
+
+  <!-- Floating browser frame -->
+  <g filter="url(#northstar-shadow)">
+    <rect x="240" y="100" width="1120" height="700" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  </g>
+
+  <g clip-path="url(#northstar-window-clip)">
+    <!-- Top browser chrome -->
+    <rect x="240" y="100" width="1120" height="52" fill="#ffffff" />
+    <line x1="240" y1="152" x2="1360" y2="152" stroke="#e2e8f0" stroke-width="1" />
+    <circle cx="274" cy="126" r="6" fill="#ef4444" />
+    <circle cx="294" cy="126" r="6" fill="#f59e0b" />
+    <circle cx="314" cy="126" r="6" fill="#22c55e" />
+
+    <!-- Address bar pill -->
+    <rect x="540" y="112" width="520" height="28" rx="8" fill="#f1f5f9" />
+    <text x="800" y="131" text-anchor="middle" fill="#475569" font-family="ui-monospace, monospace" font-size="12.5">docs.northstar.dev/reference/tokens</text>
+
+    <!-- Left documentation rail -->
+    <rect x="240" y="152" width="232" height="648" fill="#f8fafc" />
+    <line x1="472" y1="152" x2="472" y2="800" stroke="#e2e8f0" stroke-width="1" />
+
+    <text x="268" y="196" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">Northstar API</text>
+    <rect x="268" y="216" width="176" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="284" y="238" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">Search...</text>
+    <rect x="410" y="223" width="24" height="20" rx="4" fill="#f1f5f9" />
+    <text x="422" y="237" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">⌘K</text>
+
+    <text x="268" y="286" fill="#64748b" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">FOUNDATIONS</text>
+    <text x="268" y="318" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">Quickstart</text>
+    <text x="268" y="352" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">Authentication</text>
+    <text x="268" y="386" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">Rate Limits</text>
+
+    <text x="268" y="438" fill="#64748b" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">ENDPOINTS</text>
+    <rect x="256" y="454" width="200" height="36" rx="8" fill="#eef2ff" />
+    <text x="272" y="477" fill="#1e47c2" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Create Access Token</text>
+    <text x="272" y="514" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">Verify Session</text>
+    <text x="272" y="548" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">Stream Telemetry</text>
+    <text x="272" y="582" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">Webhook Signatures</text>
+
+    <!-- Center reference column -->
+    <rect x="508" y="186" width="60" height="24" rx="6" fill="#dbeafe" />
+    <text x="538" y="202" text-anchor="middle" fill="#1e47c2" font-family="ui-monospace, monospace" font-size="12" font-weight="700">POST</text>
+    <text x="580" y="203" fill="#475569" font-family="ui-monospace, monospace" font-size="14" font-weight="500">/v1/tokens</text>
+
+    <text x="508" y="246" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5">Create Access Token</text>
+    <text x="508" y="280" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14.5">Issue a short-lived scoped credential for</text>
+    <text x="508" y="302" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14.5">edge workers and client SDK sessions.</text>
+
+    <text x="508" y="356" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Request Body</text>
+    <line x1="508" y1="374" x2="872" y2="374" stroke="#e2e8f0" stroke-width="1" />
+
+    <!-- Param 1 -->
+    <text x="508" y="408" fill="#0f172a" font-family="ui-monospace, monospace" font-size="14" font-weight="600">scope</text>
+    <text x="570" y="408" fill="#64748b" font-family="ui-monospace, monospace" font-size="12.5">string</text>
+    <text x="816" y="408" fill="#1e47c2" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">required</text>
+    <text x="508" y="432" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">Comma-separated permission scopes.</text>
+    <line x1="508" y1="454" x2="872" y2="454" stroke="#f1f5f9" stroke-width="1" />
+
+    <!-- Param 2 -->
+    <text x="508" y="488" fill="#0f172a" font-family="ui-monospace, monospace" font-size="14" font-weight="600">ttl_seconds</text>
+    <text x="614" y="488" fill="#64748b" font-family="ui-monospace, monospace" font-size="12.5">integer</text>
+    <text x="508" y="512" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">Lifetime in seconds (default 900).</text>
+    <line x1="508" y1="534" x2="872" y2="534" stroke="#f1f5f9" stroke-width="1" />
+
+    <!-- Param 3 -->
+    <text x="508" y="568" fill="#0f172a" font-family="ui-monospace, monospace" font-size="14" font-weight="600">region</text>
+    <text x="574" y="568" fill="#64748b" font-family="ui-monospace, monospace" font-size="12.5">enum</text>
+    <text x="508" y="592" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">Target edge cluster (us-east, eu-west).</text>
+
+    <!-- Activation banner -->
+    <rect x="508" y="646" width="364" height="106" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+    <text x="530" y="678" fill="#0f172a" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600">Interactive Sandbox Ready</text>
+    <text x="530" y="704" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">Execute live calls directly from the</text>
+    <text x="530" y="724" fill="#475569" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">reference panel with scoped test keys.</text>
+
+    <!-- Right dark interactive code & response panel -->
+    <rect x="904" y="182" width="424" height="572" rx="14" fill="#0f172a" />
+
+    <!-- Code panel header -->
+    <rect x="920" y="198" width="96" height="28" rx="6" fill="#1e293b" />
+    <text x="968" y="216" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">TypeScript</text>
+    <text x="1044" y="216" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">cURL</text>
+
+    <!-- Run Request button -->
+    <rect x="1208" y="196" width="104" height="32" rx="8" fill="#1e47c2" />
+    <text x="1260" y="216" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">Run Request</text>
+
+    <line x1="904" y1="242" x2="1328" y2="242" stroke="#1e293b" stroke-width="1" />
+
+    <!-- Code lines -->
+    <text x="926" y="276" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="13">const <tspan fill="#e2e8f0">token = </tspan><tspan fill="#93c5fd">await </tspan><tspan fill="#ffffff">northstar.tokens.create({</tspan></text>
+    <text x="944" y="304" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="13">scope: <tspan fill="#fde047">"telemetry:read"</tspan>,</text>
+    <text x="944" y="332" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="13">ttl_seconds: <tspan fill="#93c5fd">900</tspan>,</text>
+    <text x="944" y="360" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="13">region: <tspan fill="#fde047">"us-east"</tspan></text>
+    <text x="926" y="388" fill="#ffffff" font-family="ui-monospace, monospace" font-size="13">});</text>
+
+    <!-- Response section -->
+    <line x1="904" y1="432" x2="1328" y2="432" stroke="#1e293b" stroke-width="1" />
+    <rect x="924" y="452" width="76" height="24" rx="6" fill="#14532d" />
+    <text x="962" y="468" text-anchor="middle" fill="#86efac" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">200 OK</text>
+    <text x="1014" y="468" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12">14 ms</text>
+
+    <text x="926" y="510" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13">{</text>
+    <text x="944" y="538" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="13">"id": <tspan fill="#86efac">"tok_01J9X7K2M"</tspan>,</text>
+    <text x="944" y="566" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="13">"scope": <tspan fill="#86efac">"telemetry:read"</tspan>,</text>
+    <text x="944" y="594" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="13">"expires_in": <tspan fill="#93c5fd">900</tspan>,</text>
+    <text x="944" y="622" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="13">"cluster": <tspan fill="#86efac">"us-east-1"</tspan></text>
+    <text x="926" y="650" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13">}</text>
+  </g>
+</svg>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { PROJECTS_DATA, type ProjectCaseStudy } from "@/data/data";
@@ -55,14 +56,29 @@ export function ProjectsCatalog() {
           {filtered.map((project) => (
             <motion.article
               key={project.id}
+              id={project.slug}
               layout={!reducedMotion}
               initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: reducedMotion ? 0.15 : 0.28, ease: "easeOut" }}
-              className="flex flex-col justify-between gap-6 rounded-2xl border border-slate-200/90 bg-slate-50/50 p-6 sm:p-8"
+              className="flex scroll-mt-24 flex-col justify-between gap-6 rounded-2xl border border-slate-200/90 bg-slate-50/50 p-6 sm:p-8"
             >
               <div className="flex flex-col gap-4">
+                <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100">
+                  <div className="aspect-video w-full overflow-hidden">
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt}
+                      width={1600}
+                      height={900}
+                      unoptimized={project.image.endsWith(".svg")}
+                      sizes="(min-width: 768px) 500px, 100vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[13.5px] text-slate-500 lg:text-[14.5px]">
                   <span className="rounded-md border border-slate-200 bg-white px-2.5 py-0.5 font-medium text-slate-800">
                     {project.category}
