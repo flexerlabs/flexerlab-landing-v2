@@ -1,108 +1,48 @@
-// import { services } from "@/db/services";
-// import { getBlogs, getProjects } from "@/sanity/actions/queryActions";
-// import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/config/site.config";
+import { LEGAL_NAV_LINKS, PRIMARY_NAV_LINKS, SITE_CONFIG } from "@/db/data";
 
-// const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
-// 	const baseUrl = "https://www.flexerlabs.com";
+const ROUTE_META: Record<
+  string,
+  {
+    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+    priority: number;
+  }
+> = {
+  "/": { changeFrequency: "weekly", priority: 1.0 },
+  "/services": { changeFrequency: "monthly", priority: 0.9 },
+  "/projects": { changeFrequency: "monthly", priority: 0.9 },
+  "/contact-us": { changeFrequency: "monthly", priority: 0.8 },
+  "/privacy-policy": { changeFrequency: "yearly", priority: 0.4 },
+  "/refund-policy": { changeFrequency: "yearly", priority: 0.4 },
+  "/tnc": { changeFrequency: "yearly", priority: 0.4 },
+};
 
-// 	const blogs: MetadataRoute.Sitemap = (await getBlogs()).map((blog) => {
-// 		return {
-// 			url: `${baseUrl}/blogs/${blog.slug?.current}`,
-// 			lastModified: blog._updatedAt,
-// 			changeFrequency: "monthly",
-// 			priority: 0.9,
-// 		};
-// 	});
-// 	const projects: MetadataRoute.Sitemap = (await getProjects()).map(
-// 		(project) => {
-// 			return {
-// 				url: `${baseUrl}/works/${project.slug?.current}`,
-// 				lastModified: project._updatedAt,
-// 				changeFrequency: "monthly",
-// 				priority: 0.9,
-// 			};
-// 		}
-// 	);
-// 	const servicesData: MetadataRoute.Sitemap = services.map((service) => {
-// 		return {
-// 			url: `${baseUrl}/services/${service.slug}`,
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = (siteConfig.frontendUrl || SITE_CONFIG.url).replace(
+    /\/$/,
+    ""
+  );
+  const lastModified = new Date();
 
-// 			changeFrequency: "monthly",
-// 			priority: 0.9,
-// 		};
-// 	});
+  const routes = Array.from(
+    new Set([
+      ...PRIMARY_NAV_LINKS.map((link) => link.href),
+      ...LEGAL_NAV_LINKS.map((link) => link.href),
+    ])
+  );
 
-// 	return [
-// 		{
-// 			url: baseUrl,
-// 			lastModified: new Date(),
-// 			changeFrequency: "yearly",
-// 			priority: 1,
-// 		},
-// 		{
-// 			url: `${baseUrl}/plans`,
-// 			lastModified: new Date(),
-// 			changeFrequency: "yearly",
-// 			priority: 1,
-// 		},
-// 		{
-// 			url: `${baseUrl}/contact`,
-// 			lastModified: new Date(),
-// 			changeFrequency: "yearly",
-// 			priority: 1,
-// 		},
-// 		{
-// 			url: `${baseUrl}/industries`,
-// 			lastModified: new Date(),
-// 			changeFrequency: "yearly",
-// 			priority: 1,
-// 		},
-// 		{
-// 			url: `${baseUrl}/booking`,
-// 			lastModified: new Date(),
-// 			changeFrequency: "monthly",
-// 			priority: 1,
-// 		},
-// 		{
-// 			url: `${baseUrl}/blogs`,
-// 			lastModified: new Date(),
-// 			changeFrequency: "monthly",
-// 			priority: 1,
-// 		},
-// 		{
-// 			url: `${baseUrl}/works`,
-// 			lastModified: new Date(),
-// 			changeFrequency: "monthly",
-// 			priority: 1,
-// 		},
-// 		{
-// 			url: `${baseUrl}/services`,
-// 			lastModified: new Date(),
-// 			changeFrequency: "monthly",
-// 			priority: 1,
-// 		},
-// 		...blogs,
-// 		...projects,
-// 		...servicesData,
-// 		{
-// 			url: `${baseUrl}/privacy`,
-// 			lastModified: new Date(),
-// 			changeFrequency: "monthly",
-// 			priority: 1,
-// 		},
-// 		{
-// 			url: `${baseUrl}/terms`,
-// 			lastModified: new Date(),
-// 			changeFrequency: "yearly",
-// 			priority: 1,
-// 		},
-// 		{
-// 			url: `${baseUrl}/refund`,
-// 			lastModified: new Date(),
-// 			changeFrequency: "yearly",
-// 			priority: 1,
-// 		},
-// 	];
-// };
+  return routes.map((route) => {
+    const meta = ROUTE_META[route] ?? {
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    };
 
-// export default sitemap;
+    return {
+      url: route === "/" ? baseUrl : `${baseUrl}${route}`,
+      lastModified,
+      changeFrequency: meta.changeFrequency,
+      priority: meta.priority,
+    };
+  });
+}

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { PROJECTS_DATA } from "@/db/data";
+import { DATABASE } from "@/db/data";
 
 export function ProjectsGridSection() {
   return (
@@ -39,7 +39,7 @@ export function ProjectsGridSection() {
 
             <div className="px-5 py-10 sm:p-8 sm:py-14">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                {PROJECTS_DATA.map((project) => (
+                {DATABASE.projects.map((project) => (
                   <article
                     key={project.id}
                     data-reveal
@@ -63,36 +63,22 @@ export function ProjectsGridSection() {
                       </div>
                     </Link>
 
-                    <div className="flex flex-1 flex-col justify-between gap-4 px-1 pb-1">
-                      <div className="flex flex-col gap-2">
-                        <div className="flex items-baseline justify-between gap-3">
-                          <h3 className="text-[18.5px] leading-[1.25] font-semibold tracking-[-0.015em] text-slate-950">
-                            {project.title}
-                          </h3>
-                          <span className="shrink-0 font-mono text-[13px] text-slate-500">
-                            {project.year}
-                          </span>
-                        </div>
-                        <p className="text-[14.5px] leading-[1.6] text-slate-600">
-                          {project.outcome}
-                        </p>
+                    <div className="flex items-center justify-between gap-3 px-1 pb-1">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <h3 className="truncate text-[16.5px] leading-[1.25] font-semibold tracking-[-0.015em] text-slate-950">
+                          {project.title}
+                        </h3>
+                        <span className="hidden shrink-0 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[12px] font-medium text-slate-700 sm:inline-block">
+                          {project.category}
+                        </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-3.5">
-                        <div className="flex flex-wrap items-center gap-2 text-[13px] text-slate-600">
-                          <span className="rounded-md border border-slate-200 bg-white px-2.5 py-0.5 font-medium text-slate-800">
-                            {project.category}
-                          </span>
-                          <span>{project.client}</span>
-                        </div>
-
-                        <Link
-                          href={`/projects#${project.slug}`}
-                          className="inline-flex min-h-9 items-center text-[14px] font-semibold text-[#1e47c2] underline-offset-4 hover:underline"
-                        >
-                          View case study
-                        </Link>
-                      </div>
+                      <Link
+                        href={`/projects#${project.slug}`}
+                        className="inline-flex min-h-9 shrink-0 items-center text-[13.5px] font-semibold text-[#1e47c2] underline-offset-4 hover:underline"
+                      >
+                        View
+                      </Link>
                     </div>
                   </article>
                 ))}

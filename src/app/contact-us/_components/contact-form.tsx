@@ -2,12 +2,14 @@
 
 import { useEffect, useId, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { CONTACT_FORM_OPTIONS } from "@/db/data";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
 const contactSchema = z.object({
   fullName: z
@@ -54,13 +56,7 @@ export function ContactForm() {
       (opt) => opt.toLowerCase() === topicParam.toLowerCase()
     ) ?? "";
 
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm<ContactFormValues>({
+  const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
     mode: "onBlur",
     reValidateMode: "onChange",
@@ -78,6 +74,13 @@ export function ContactForm() {
     },
   });
 
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    reset,
+    formState: { errors, isSubmitting },
+  } = form
   useEffect(() => {
     if (matchedScope) {
       setValue("serviceScope", matchedScope);
@@ -131,6 +134,30 @@ export function ContactForm() {
       >
         Project brief
       </h2>
+
+      <Controller
+        name="fullName"
+        control={form.control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid} className="gap-2">
+            <FieldLabel htmlFor="form-rhf-demo-title">
+              Full name <span aria-hidden="true" className="text-[#1e47c2]">*</span>
+            </FieldLabel>
+            <Input
+              {...field}
+              id="name"
+              autoComplete="name"
+              enterKeyHint="next"
+              aria-invalid={fieldState.invalid}
+              placeholder="Login button not working on mobile"
+              className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus-visible:border-[#1e47c2] aria-[invalid=true]:border-red-600"
+            />
+            {fieldState.invalid && (
+              <FieldError errors={[fieldState.error]} className="text-[13.5px] font-medium text-red-700" />
+            )}
+          </Field>
+        )}
+      />
 
       <div className="flex flex-col gap-2">
         <label
