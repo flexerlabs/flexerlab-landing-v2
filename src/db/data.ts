@@ -14,20 +14,11 @@ export interface SocialLink {
   readonly href: string;
 }
 
-export interface OfficeHub {
-  readonly city: string;
-  readonly region: string;
-  readonly timezone: string;
-}
-
 export interface ContactDetails {
   readonly email: string;
   readonly supportEmail: string;
   readonly responseTime: string;
-  readonly location: string;
   readonly availability: string;
-  readonly hubs: readonly OfficeHub[];
-  readonly socials: readonly SocialLink[];
   readonly nextSteps: readonly string[];
 }
 
@@ -37,7 +28,7 @@ export interface SiteConfig {
   readonly description: string;
   readonly url: string;
   readonly email: string;
-  readonly location: string;
+ 
   readonly responseTime: string;
   readonly copyrightYear: number;
 }
@@ -85,53 +76,23 @@ export interface ContactFormOptions {
   readonly timelines: readonly string[];
 }
 
-export const SITE_CONFIG: SiteConfig = {
+export const SITE_DETAILS: SiteConfig = {
   name: "FlexerLabs",
-  tagline: "Modular Software & Product Engineering",
+  tagline: "We have expertise in Website, Automation and AI works",
   description:
     "FlexerLabs designs and engineers dependable web platforms, design systems, and developer tools built to ship cleanly.",
   url: "https://flexerlabs.com",
   email: "hello@flexerlabs.com",
-  location: "Remote-first · San Francisco & Bengaluru",
   responseTime: "Within 1 business day",
   copyrightYear: 2026,
 };
 
 export const CONTACT_DETAILS: ContactDetails = {
-  email: SITE_CONFIG.email,
+  email: SITE_DETAILS.email,
   supportEmail: "support@flexerlabs.com",
-  responseTime: SITE_CONFIG.responseTime,
-  location: SITE_CONFIG.location,
+  responseTime: SITE_DETAILS.responseTime,
   availability: "Accepting Q2 & Q3 engineering engagements",
-  hubs: [
-    {
-      city: "San Francisco",
-      region: "North America",
-      timezone: "America/Los_Angeles (PT)",
-    },
-    {
-      city: "Bengaluru",
-      region: "Asia-Pacific",
-      timezone: "Asia/Kolkata (IST)",
-    },
-  ],
-  socials: [
-    {
-      platform: "GitHub",
-      label: "github.com/flexerlabs",
-      href: "https://github.com/flexerlabs",
-    },
-    {
-      platform: "LinkedIn",
-      label: "linkedin.com/company/flexerlabs",
-      href: "https://linkedin.com/company/flexerlabs",
-    },
-    {
-      platform: "X",
-      label: "@flexerlabs",
-      href: "https://x.com/flexerlabs",
-    },
-  ],
+  
   nextSteps: [
     "We review your brief and current architecture.",
     "We schedule a 30-minute technical alignment call.",
@@ -165,7 +126,8 @@ export interface FooterSocialLink {
   readonly href: string;
 }
 
-export const FOOTER_SOCIAL_LINKS: readonly FooterSocialLink[] = [
+
+export const SOCIAL_LINKS: readonly FooterSocialLink[] = [
   {
     id: "instagram",
     label: "Instagram",
@@ -275,7 +237,7 @@ export const CONTACT_FORM_OPTIONS: ContactFormOptions = {
 };
 
 export const DATABASE = {
-  site: SITE_CONFIG,
+  site: SITE_DETAILS,
   contact: CONTACT_DETAILS,
   navigation: {
     primary: PRIMARY_NAV_LINKS,

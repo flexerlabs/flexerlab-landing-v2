@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { SITE_CONFIG } from "@/db/data";
+import { DATABASE } from "@/db/data";
 
 export function LogoSection() {
+
+  const siteData = DATABASE.site
   return (
     <section
-      aria-label={`${SITE_CONFIG.name} brand showcase`}
+      aria-label={`${siteData.name} brand showcase`}
       className="relative overflow-x-clip text-slate-950"
     >
       {/* Upper white stage with oversized chrome logo resting on the horizon line */}
@@ -63,7 +65,7 @@ export function LogoSection() {
                   filter: "drop-shadow(0 8px 16px rgba(15, 23, 42, 0.14))",
                 }}
               >
-                {SITE_CONFIG.name}
+                {siteData.name}
               </span>
             </div>
           </ScrollReveal>
@@ -112,10 +114,10 @@ export function LogoSection() {
               >
                 or Email us at{" "}
                 <a
-                  href={`mailto:${SITE_CONFIG.email}`}
+                  href={`mailto:${siteData.email}`}
                   className="font-medium text-slate-800 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-[#1e47c2] hover:decoration-[#1e47c2]"
                 >
-                  {SITE_CONFIG.email}
+                  {siteData.email}
                 </a>
               </p>
             </ScrollReveal>

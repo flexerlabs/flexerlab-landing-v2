@@ -1,3 +1,4 @@
+import { DATABASE } from "@/db/data";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -13,6 +14,8 @@ function Crosshair({ className }: { className: string }) {
 }
 
 export function HeroSection() {
+
+  const siteData = DATABASE.site 
   return (
     <section aria-labelledby="hero-heading" className="relative">
       <div className="relative mx-auto max-w-[1160px] px-4 sm:px-6">
@@ -43,7 +46,7 @@ export function HeroSection() {
               style={{ "--reveal-delay": "60ms" } as React.CSSProperties}
               className="hero-reveal mt-6 max-w-[17ch] text-[clamp(2.35rem,5.2vw,4.15rem)] leading-[1.06] font-semibold tracking-[-0.03em] text-white text-balance focus:outline-none"
             >
-              Software systems your team can trust.
+              
             </h1>
 
             <p

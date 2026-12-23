@@ -2,30 +2,36 @@ import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import {
-  FOOTER_SOCIAL_LINKS,
+  DATABASE,
   LEGAL_NAV_LINKS,
   PRIMARY_NAV_LINKS,
-  SITE_CONFIG,
+  
+  SOCIAL_LINKS,
   type SocialPlatform,
 } from "@/db/data";
+import { InstagramIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from '@hugeicons/react'
 
 const SOCIAL_ICONS: Record<SocialPlatform, ReactNode> = {
+  // instagram: (
+  //   <svg
+  //     width="17"
+  //     height="17"
+  //     viewBox="0 0 24 24"
+  //     fill="none"
+  //     stroke="currentColor"
+  //     strokeWidth="1.75"
+  //     strokeLinecap="round"
+  //     strokeLinejoin="round"
+  //     aria-hidden="true"
+  //   >
+  //     <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+  //     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+  //     <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  //   </svg>
+  // ),
   instagram: (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
+    <HugeiconsIcon icon={InstagramIcon} />
   ),
   twitter: (
     <svg
@@ -100,6 +106,8 @@ const SOCIAL_ICONS: Record<SocialPlatform, ReactNode> = {
 };
 
 export function Footer() {
+
+  const footerData = DATABASE.site
   return (
     <footer className="footer-gradient-bg mt-auto border-t border-white/15 text-white">
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
@@ -111,33 +119,31 @@ export function Footer() {
                 className="inline-flex w-fit items-center gap-2.5 rounded-lg text-white"
               >
                 <Image src="/logo/logo.png" alt="FlexerLab" width={20} height={20} />
-                
+
                 <span className="text-[16px] font-semibold tracking-[-0.02em] text-white">
-                  {SITE_CONFIG.name}
+                  {footerData.name}
                 </span>
               </Link>
               <p className="max-w-[38ch] text-[15px] leading-[1.6] text-slate-300 lg:text-[15.5px]">
-                {SITE_CONFIG.description}
+                {footerData.description}
               </p>
-              <p className="text-[13.5px] text-slate-400 lg:text-[14.5px]">
-                {SITE_CONFIG.location}
-              </p>
+
               <ul
                 aria-label="Social media links"
                 className="mt-1 flex flex-wrap items-center gap-2.5"
               >
-                {FOOTER_SOCIAL_LINKS.map((social) => (
+                {SOCIAL_LINKS.map((social) => (
                   <li key={social.id}>
-                    <a
+                    <Link
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${SITE_CONFIG.name} on ${social.label}`}
+                      aria-label={`${footerData.name} on ${social.label}`}
                       title={social.label}
                       className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.07] text-slate-200 transition-colors hover:border-[#93c5fd]/60 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93c5fd]/50"
                     >
                       {SOCIAL_ICONS[social.id]}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -182,14 +188,14 @@ export function Footer() {
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-6 text-[13.5px] text-slate-400 lg:text-[14.5px]">
             <p>
-              &copy; {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}. All rights
+              &copy; {footerData.copyrightYear} {footerData.name}. All rights
               reserved.
             </p>
             <a
-              href={`mailto:${SITE_CONFIG.email}`}
+              href={`mailto:${footerData.email}`}
               className="font-medium text-slate-200 transition-colors hover:text-[#93c5fd]"
             >
-              {SITE_CONFIG.email}
+              {footerData.email}
             </a>
           </div>
         </div>
