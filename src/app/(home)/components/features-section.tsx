@@ -3,34 +3,26 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { SERVICES_DATA } from "@/db/data";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { DATABASE } from "@/db/data";
 
 const SERVICE_ICONS: Record<string, React.ReactNode> = {
-  "web-platforms": (
+  "ai-automation": (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 3v3M12 18v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M3 12h3M18 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.75" />
+    </svg>
+  ),
+  "landing-pages": (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="1.75" />
       <path d="M3 9h18M9 9v11" stroke="currentColor" strokeWidth="1.75" />
     </svg>
   ),
-  "design-systems": (
+  "mobile-applications": (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.75" />
-      <rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.75" />
-      <rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.75" />
-      <path d="M17 13v8M13 17h8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-    </svg>
-  ),
-  "developer-tooling": (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="1.75" />
-      <path d="m8 10 3 2.5L8 15M13 15h4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  ),
-  "architecture-audits": (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.75" />
-      <path d="M12 12 16 8M12 7v1M7 12h1M17 12h-1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+      <rect x="7" y="2.5" width="10" height="19" rx="2" stroke="currentColor" strokeWidth="1.75" />
+      <path d="M11 18h2" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
     </svg>
   ),
 };
@@ -70,13 +62,12 @@ export function FeaturesSection() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 divide-y divide-slate-200/80 md:grid-cols-2 md:divide-x md:divide-y-0">
-              {SERVICES_DATA.map((service, index) => (
+            <div className="grid grid-cols-1 divide-y divide-slate-200/80 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+              {DATABASE.services.map((service) => (
                 <article
                   key={service.id}
                   data-reveal
-                  className={`flex flex-col justify-between gap-6 p-6 sm:p-8 ${index >= 2 ? "md:border-t md:border-slate-200/80" : ""
-                    }`}
+                  className="flex flex-col justify-between gap-6 p-6 sm:p-8"
                 >
                   <div className="flex flex-col gap-4">
                     <div className="flex items-center justify-between gap-4">

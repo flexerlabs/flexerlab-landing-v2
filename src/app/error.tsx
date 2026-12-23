@@ -23,7 +23,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
         <div className="border-x border-b border-slate-200/80 px-5 py-16 sm:px-8 sm:py-24">
           <div
             role="alert"
-            className="max-w-[54ch] rounded-2xl border border-slate-200/90 bg-slate-50/60 p-6 sm:p-8"
+            className="max-w-[54ch] rounded-2xl border border-slate-200/90 bg-white/60 p-6 backdrop-blur-[2px] sm:p-8"
           >
             <h2 className="text-[19px] font-semibold tracking-[-0.015em] text-slate-950 lg:text-[20px]">
               Unable to render this view

@@ -1,38 +1,25 @@
-// import { siteConfig } from "@/config/site.config";
-// import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/config/site.config";
+import { LEGAL_NAV_LINKS, PRIMARY_NAV_LINKS, SITE_CONFIG } from "@/db/data";
 
-// export default async function robots(): Promise<MetadataRoute.Robots> {
-// 	const blogSlugUrls: string[] = (await getBlogs()).map(
-// 		(blog) => `/blogs/${blog.slug?.current}`
-// 	);
-// 	const projectSlugUrls: string[] = (await getProjects()).map(
-// 		(project) => `/works/${project.slug?.current}`
-// 	);
-// 	const servicesSlugUrls: string[] = (await getProjects()).map(
-// 		(project) => `/works/${project.slug?.current}`
-// 	);
+export default function robots(): MetadataRoute.Robots {
+  const baseUrl = (siteConfig.frontendUrl || SITE_CONFIG.url).replace(
+    /\/$/,
+    ""
+  );
 
-// 	return {
-// 		rules: {
-// 			userAgent: "*",
-// 			allow: [
-// 				"/",
-// 				"/careers",
-// 				"/contact",
-// 				"/industries",
-// 				"/booking",
-// 				"/blogs",
-// 				"/works",
-// 				"/services",
-// 				...blogSlugUrls,
-// 				...projectSlugUrls,
-// 				...servicesSlugUrls,
-// 				"/privacy",
-// 				"/terms",
-// 				"/refund",
-// 			],
-// 			disallow: ["/plans"],
-// 		},
-// 		sitemap: `${siteConfig.frontendUrl}/sitemap.xml`,
-// 	};
-// }
+  const allowedRoutes = [
+    ...PRIMARY_NAV_LINKS.map((link) => link.href),
+    ...LEGAL_NAV_LINKS.map((link) => link.href),
+  ];
+
+  return {
+    rules: {
+      userAgent: "*",
+      allow: allowedRoutes,
+      disallow: ["/api/", "/_next/"],
+    },
+    sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
+  };
+}

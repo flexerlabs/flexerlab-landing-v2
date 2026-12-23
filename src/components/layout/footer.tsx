@@ -1,7 +1,103 @@
 import Link from "next/link";
-
 import Image from "next/image";
-import { LEGAL_NAV_LINKS, PRIMARY_NAV_LINKS, SITE_CONFIG } from "@/db/data";
+import type { ReactNode } from "react";
+import {
+  FOOTER_SOCIAL_LINKS,
+  LEGAL_NAV_LINKS,
+  PRIMARY_NAV_LINKS,
+  SITE_CONFIG,
+  type SocialPlatform,
+} from "@/db/data";
+
+const SOCIAL_ICONS: Record<SocialPlatform, ReactNode> = {
+  instagram: (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  ),
+  twitter: (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+    </svg>
+  ),
+  linkedin: (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  ),
+  reddit: (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="13.5" r="7" />
+      <path d="M12 6.5 13.5 3l3.5.75" />
+      <circle cx="18" cy="4" r="1.25" />
+      <circle cx="5" cy="11.5" r="1.5" />
+      <circle cx="19" cy="11.5" r="1.5" />
+      <circle cx="9.5" cy="13" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="14.5" cy="13" r="0.9" fill="currentColor" stroke="none" />
+      <path d="M9.5 16.25c1.4 1 3.6 1 5 0" />
+    </svg>
+  ),
+  youtube: (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="14" x="2" y="5" rx="4" />
+      <path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none" />
+    </svg>
+  ),
+};
 
 export function Footer() {
   return (
@@ -15,27 +111,7 @@ export function Footer() {
                 className="inline-flex w-fit items-center gap-2.5 rounded-lg text-white"
               >
                 <Image src="/logo/logo.png" alt="FlexerLab" width={20} height={20} />
-                {/* <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                  className="shrink-0"
-                >
-                  <path
-                    d="M12 2.5 20.5 7.25v9.5L12 21.5l-8.5-4.75v-9.5L12 2.5Z"
-                    fill="#1e47c2"
-                    fillOpacity="0.1"
-                    stroke="#1e47c2"
-                    strokeWidth="1.5"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M12 7.5 16.5 10v4.5L12 17l-4.5-2.5V10L12 7.5Z"
-                    fill="#1e47c2"
-                  />
-                </svg> */}
+                
                 <span className="text-[16px] font-semibold tracking-[-0.02em] text-white">
                   {SITE_CONFIG.name}
                 </span>
@@ -46,6 +122,25 @@ export function Footer() {
               <p className="text-[13.5px] text-slate-400 lg:text-[14.5px]">
                 {SITE_CONFIG.location}
               </p>
+              <ul
+                aria-label="Social media links"
+                className="mt-1 flex flex-wrap items-center gap-2.5"
+              >
+                {FOOTER_SOCIAL_LINKS.map((social) => (
+                  <li key={social.id}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${SITE_CONFIG.name} on ${social.label}`}
+                      title={social.label}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.07] text-slate-200 transition-colors hover:border-[#93c5fd]/60 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93c5fd]/50"
+                    >
+                      {SOCIAL_ICONS[social.id]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <nav aria-label="Footer navigation" className="flex flex-col gap-3">

@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
-import { PROCESS_STEPS, SERVICES_DATA } from "@/db/data";
+import { siteConfig } from "@/config/site.config";
+import { DATABASE, PROCESS_STEPS } from "@/db/data";
 
 export default function ServicesPage() {
+  const calendlyUrl = siteConfig.meeting.meetingLink || "https://calendly.com";
+
   return (
     <SubpageWrapper
       title="Engineering services built around clarity."
-      description="We partner with product and platform teams to ship dependable web applications, design systems, and internal developer tooling."
+      description="We partner with founders and product teams to ship AI automation, high-converting landing pages, and dependable mobile applications."
     >
       <section aria-labelledby="services-list-heading">
         <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
@@ -16,25 +19,30 @@ export default function ServicesPage() {
               Service offerings
             </h2>
 
-            <ScrollReveal className="flex flex-col divide-y divide-slate-200/80">
-              {SERVICES_DATA.map((service) => (
+            <ScrollReveal className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {DATABASE.services.map((service, index) => (
                 <article
                   key={service.id}
                   id={service.slug}
                   data-reveal
-                  className="grid gap-8 py-10 first:pt-0 last:pb-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12"
+                  className="scroll-mt-24 flex flex-col justify-between gap-6 rounded-2xl border border-slate-200/90 bg-white/60 p-6 backdrop-blur-[2px] transition-colors hover:border-slate-300 sm:p-7"
                 >
-                  <div className="flex flex-col gap-3">
-                    <span className="font-mono text-[13px] font-medium text-[#1e47c2] lg:text-[14px]">
-                      Typical timeline: {service.timeline}
-                    </span>
-                    <h3 className="text-[clamp(1.35rem,2.4vw,1.75rem)] leading-[1.2] font-semibold tracking-[-0.02em] text-slate-950">
+                  <div className="flex flex-col gap-3.5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-mono text-[12.5px] font-semibold text-[#1e47c2] lg:text-[13px]">
+                        0{index + 1}
+                      </span>
+                      <span className="font-mono text-[12.5px] font-medium text-slate-500 lg:text-[13px]">
+                        {service.timeline}
+                      </span>
+                    </div>
+                    <h3 className="text-[clamp(1.25rem,2vw,1.5rem)] leading-[1.2] font-semibold tracking-[-0.02em] text-slate-950">
                       {service.title}
                     </h3>
-                    <p className="max-w-[48ch] text-[15.5px] leading-[1.65] text-slate-600 lg:text-[16.5px]">
+                    <p className="text-[15px] leading-[1.6] text-slate-600">
                       {service.summary}
                     </p>
-                    <p className="mt-1 text-[14.5px] text-slate-500 lg:text-[15.5px]">
+                    <p className="text-[14px] leading-[1.55] text-slate-500">
                       <span className="font-medium text-slate-800">
                         Best suited for:
                       </span>{" "}
@@ -42,25 +50,49 @@ export default function ServicesPage() {
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/90 bg-slate-50/60 p-6">
-                    <h4 className="text-[13.5px] font-semibold text-slate-950 lg:text-[14.5px]">
-                      Included deliverables
-                    </h4>
-                    <ul className="mt-4 flex flex-col gap-3 text-[14.5px] text-slate-700 lg:text-[15.5px]">
-                      {service.deliverables.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 size-1.5 shrink-0 rounded-full bg-[#1e47c2]"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-6 border-t border-slate-200/80 pt-4">
+                  <div className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white/50 p-5">
+                    <div>
+                      <h4 className="text-[13px] font-semibold text-slate-950 lg:text-[13.5px]">
+                        Included deliverables
+                      </h4>
+                      <ul className="mt-3.5 flex flex-col gap-2.5 text-[14px] text-slate-700">
+                        {service.deliverables.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 size-1.5 shrink-0 rounded-full bg-[#1e47c2]"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="mt-5 flex flex-col gap-2.5 border-t border-slate-200/80 pt-4">
+                      <a
+                        href={calendlyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Register for ${service.title} on Calendly`}
+                        className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#173ca6] px-4 text-[14px] font-semibold text-white transition-colors hover:bg-[#1e47c2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e47c2]"
+                      >
+                        <span>Register on Calendly</span>
+                        <svg
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.75"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="size-3.5 shrink-0"
+                          aria-hidden="true"
+                        >
+                          <path d="M4.5 11.5 11.5 4.5" />
+                          <path d="M5.5 4.5h6v6" />
+                        </svg>
+                      </a>
                       <Link
                         href={`/contact-us?topic=${encodeURIComponent(service.title)}`}
-                        className="inline-flex min-h-9 items-center text-[14.5px] font-semibold text-[#1e47c2] underline-offset-4 hover:underline lg:text-[15px]"
+                        className="inline-flex min-h-8 items-center justify-center text-[13.5px] font-medium text-[#1e47c2] underline-offset-4 hover:underline"
                       >
                         Discuss {service.title.toLowerCase()}
                       </Link>
@@ -95,7 +127,7 @@ export default function ServicesPage() {
                   <li
                     key={item.step}
                     data-reveal
-                    className="flex flex-col gap-3 rounded-xl border border-slate-200/90 bg-slate-50/50 p-5"
+                    className="flex flex-col gap-3 rounded-xl border border-slate-200/90 bg-white/60 p-5 backdrop-blur-[2px]"
                   >
                     <span className="font-mono text-[13.5px] font-semibold text-[#1e47c2] lg:text-[14px]">
                       {item.step}

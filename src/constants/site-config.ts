@@ -3,13 +3,15 @@ export {
   CONTACT_DETAILS,
   PRIMARY_NAV_LINKS,
   LEGAL_NAV_LINKS,
-  SERVICES_DATA,
-  SERVICE_PRICING_PLANS,
+
+  
+  
+  
   PROCESS_STEPS,
-  PROJECTS_DATA,
+
   TESTIMONIALS_DATA,
   DELIVERY_STANDARDS,
-  FAQ_DATA,
+
   CONTACT_FORM_OPTIONS,
   DATABASE,
   type SiteConfig,
@@ -18,14 +20,11 @@ export {
   type SocialLink,
   type OfficeHub,
   type ServiceItem,
-  type ServicePricingPlan,
+  
   type ProcessStep,
-  type ProjectCategory,
-  type ProjectMetric,
-  type ProjectCaseStudy,
+
   type TestimonialItem,
   type DeliveryStandard,
-  type FaqCategory,
-  type FaqItem,
+
   type ContactFormOptions,
 } from "@/db/data";

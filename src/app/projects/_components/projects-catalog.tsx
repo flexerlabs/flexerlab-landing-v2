@@ -4,8 +4,9 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { PROJECTS_DATA, type ProjectCaseStudy } from "@/db/data";
+import { DATABASE} from "@/db/data";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { ProjectCaseStudy } from "@/db/project-data";
 
 const CATEGORIES = [
   "All",
@@ -22,36 +23,12 @@ export function ProjectsCatalog() {
 
   const filtered: ProjectCaseStudy[] =
     selected === "All"
-      ? PROJECTS_DATA
-      : PROJECTS_DATA.filter((project) => project.category === selected);
+      ? DATABASE.projects
+      : DATABASE.projects.filter((project) => project.category === selected);
 
   return (
-    <div className="flex flex-col gap-10">
-      <div
-        role="group"
-        aria-label="Filter projects by category"
-        className="flex flex-wrap items-center gap-2"
-      >
-        {CATEGORIES.map((category) => {
-          const isActive = selected === category;
-          return (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={isActive}
-              onClick={() => setSelected(category)}
-              className={`inline-flex min-h-10 items-center rounded-lg border px-4 text-[13.5px] font-medium transition-colors ${isActive
-                ? "border-[#1e47c2] bg-[#1e47c2] text-white"
-                : "border-slate-300 bg-white text-slate-700 hover:border-[#1e47c2] hover:text-[#1e47c2]"
-                }`}
-            >
-              {category}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="grid gap-8 md:grid-cols-2">
+    <div className="relative flex flex-col gap-10 pb-8">
+      <div className="grid gap-6 md:grid-cols-2">
         <AnimatePresence mode="popLayout" initial={false}>
           {filtered.map((project) => (
             <motion.article
@@ -61,82 +38,117 @@ export function ProjectsCatalog() {
               initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-              transition={{ duration: reducedMotion ? 0.15 : 0.28, ease: "easeOut" }}
-              className="flex scroll-mt-24 flex-col justify-between gap-6 rounded-2xl border border-slate-200/90 bg-slate-50/50 p-6 sm:p-8"
+              transition={{
+                duration: reducedMotion ? 0.15 : 0.28,
+                ease: "easeOut",
+              }}
+              className="group scroll-mt-24 overflow-hidden rounded-[22px] border border-slate-200/90 bg-white/65 p-2.5 shadow-[0_2px_16px_-4px_rgba(15,23,42,0.06)] backdrop-blur-[2px] transition-all duration-300 hover:border-slate-300 hover:shadow-[0_12px_32px_-8px_rgba(15,23,42,0.12)]"
             >
-              <div className="flex flex-col gap-4">
-                <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100">
-                  <div className="aspect-video w-full overflow-hidden">
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt}
-                      width={1600}
-                      height={900}
-                      unoptimized={project.image.endsWith(".svg")}
-                      sizes="(min-width: 768px) 500px, 100vw"
-                      className="h-full w-full object-cover"
-                    />
+              <Link
+                href={`/contact-us?topic=${encodeURIComponent(`Similar to ${project.title}`)}`}
+                aria-label={`${project.title} — ${project.category}. Inquire about similar work.`}
+                className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e47c2]"
+              >
+                <div className="aspect-video w-full overflow-hidden rounded-[14px] border border-slate-200/70 bg-slate-100">
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt}
+                    width={1600}
+                    height={900}
+                    unoptimized={project.image.endsWith(".svg")}
+                    sizes="(min-width: 768px) 540px, 100vw"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <h2 className="truncate text-[15.5px] font-semibold tracking-[-0.015em] text-slate-950">
+                      {project.title}
+                    </h2>
+                    <span className="hidden shrink-0 text-[13px] text-slate-400 sm:inline">
+                      &middot;
+                    </span>
+                    <span className="hidden shrink-0 text-[13px] text-slate-500 sm:inline">
+                      {project.category}
+                    </span>
                   </div>
-                </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[13.5px] text-slate-500 lg:text-[14.5px]">
-                  <span className="rounded-md border border-slate-200 bg-white px-2.5 py-0.5 font-medium text-slate-800">
-                    {project.category}
+                  <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-slate-500 transition-colors group-hover:text-[#1e47c2]">
+                    <span className="font-mono text-[12.5px]">
+                      {project.year}
+                    </span>
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    >
+                      <path d="M4.5 11.5 11.5 4.5" />
+                      <path d="M5.5 4.5h6v6" />
+                    </svg>
                   </span>
-                  <span className="font-mono">
-                    {project.client} &middot; {project.year}
-                  </span>
                 </div>
-
-                <h2 className="text-[22px] leading-[1.2] font-semibold tracking-[-0.02em] text-slate-950">
-                  {project.title}
-                </h2>
-
-                <p className="text-[15.5px] leading-[1.6] text-slate-600 lg:text-[16px]">
-                  {project.summary}
-                </p>
-
-                <p className="text-[14.5px] font-medium text-slate-900 lg:text-[15.5px]">
-                  Outcome: {project.outcome}
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-5 border-t border-slate-200/80 pt-5">
-                <dl className="grid grid-cols-3 gap-3">
-                  {project.metrics.map((metric) => (
-                    <div key={metric.label}>
-                      <dt className="text-[12.5px] text-slate-500 lg:text-[13.5px]">
-                        {metric.label}
-                      </dt>
-                      <dd className="mt-0.5 font-mono text-[15px] font-semibold text-slate-950 lg:text-[16px]">
-                        {metric.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md bg-slate-200/65 px-2.5 py-0.5 font-mono text-[12.5px] text-slate-700 lg:text-[13px]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <Link
-                    href={`/contact-us?topic=${encodeURIComponent(`Similar to ${project.title}`)}`}
-                    className="inline-flex min-h-9 items-center text-[14px] font-semibold text-[#1e47c2] underline-offset-4 hover:underline lg:text-[14.5px]"
-                  >
-                    Inquire about similar work
-                  </Link>
-                </div>
-              </div>
+              </Link>
             </motion.article>
           ))}
         </AnimatePresence>
+      </div>
+
+      <div className="sticky bottom-6 z-20 flex justify-center pt-2">
+        <div
+          role="group"
+          aria-label="Filter projects by category"
+          className="inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-2xl border border-slate-200/90 bg-white/90 p-1.5 shadow-[0_8px_30px_rgb(15,23,42,0.12)] backdrop-blur-md"
+        >
+          {CATEGORIES.map((category, index) => {
+            const isActive = selected === category;
+            const prevIsActive =
+              index > 0 && selected === CATEGORIES[index - 1];
+            return (
+              <div key={category} className="flex items-center">
+                {index > 0 && !isActive && !prevIsActive && (
+                  <span
+                    aria-hidden="true"
+                    className="mx-1 hidden h-4 w-px bg-slate-200 sm:block"
+                  />
+                )}
+                <button
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setSelected(category)}
+                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3.5 text-[13.5px] font-medium transition-colors ${
+                    isActive
+                      ? "bg-slate-950 text-white shadow-xs"
+                      : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-950"
+                  }`}
+                >
+                  {category === "All" && (
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="size-3.5"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 2 14 5.5 8 9 2 5.5 8 2Z" />
+                      <path d="M2 8.5 8 12l6-3.5" />
+                      <path d="M2 11.5 8 15l6-3.5" />
+                    </svg>
+                  )}
+                  {category}
+                </button>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

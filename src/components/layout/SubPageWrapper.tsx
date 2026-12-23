@@ -55,7 +55,7 @@ export function SubpageWrapper({
         </div>
       </div>
 
-      <main className="flex-1 text-slate-900">{children}</main>
+      <main className="noise-gradient-bg flex-1 text-slate-900">{children}</main>
 
       <Footer />
     </div>

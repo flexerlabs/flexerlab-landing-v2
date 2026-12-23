@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { FAQ_DATA } from "@/db/data";
+import { DATABASE } from "@/db/data";
+
 
 export function FaqSection() {
   const listRef = useRef<HTMLDivElement>(null);
@@ -57,7 +58,7 @@ export function FaqSection() {
               data-reveal
               className="faq-accordion border-t border-slate-200/90"
             >
-              {FAQ_DATA.map((item) => (
+              {DATABASE.faq.map((item) => (
                 <details
                   key={item.id}
                   onToggle={syncExpandedState}

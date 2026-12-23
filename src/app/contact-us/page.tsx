@@ -15,7 +15,7 @@ export default function ContactUsPage() {
             <div>
               <Suspense
                 fallback={
-                  <div className="h-[520px] rounded-2xl border border-slate-200 bg-slate-50/50 p-6 text-[14px] text-slate-500">
+                  <div className="h-[520px] rounded-2xl border border-slate-200 bg-white/60 p-6 text-[14px] text-slate-500 backdrop-blur-[2px]">
                     Loading inquiry form...
                   </div>
                 }
@@ -26,7 +26,7 @@ export default function ContactUsPage() {
 
             <aside
               aria-label="Direct contact information"
-              className="flex flex-col gap-8 rounded-2xl border border-slate-200/90 bg-slate-50/50 p-6 sm:p-8 lg:self-start"
+              className="flex flex-col gap-8 rounded-2xl border border-slate-200/90 bg-white/60 p-6 backdrop-blur-[2px] sm:p-8 lg:self-start"
             >
               <div>
                 <h2 className="text-[16px] font-semibold text-slate-950">

@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { SERVICE_PRICING_PLANS } from "@/db/data";
+
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { DATABASE } from "@/db/data";
 
 function CheckIcon({ className }: { className?: string }) {
   return (
@@ -112,7 +113,7 @@ export function ServicePricingSection() {
 
             <div className="px-5 py-10 sm:p-8 sm:py-14">
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                {SERVICE_PRICING_PLANS.map((plan) => {
+                {DATABASE.servicePricing.map((plan) => {
                   const isFeatured = plan.featured;
 
                   return (
