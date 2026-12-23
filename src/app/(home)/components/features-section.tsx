@@ -41,10 +41,10 @@ export function FeaturesSection() {
   return (
     <section
       aria-labelledby="features-heading"
-      className="bg-slate-50/70 text-slate-900"
+      className="text-slate-900"
     >
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
-        <div className="border-x border-b border-slate-200/80 bg-white">
+        <div className="border-x border-b border-slate-200/80 bg-white/40 backdrop-blur-[2px]">
           <ScrollReveal>
             <div
               data-reveal

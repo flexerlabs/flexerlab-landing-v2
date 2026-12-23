@@ -5,10 +5,10 @@ export function TestimonialsSection() {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="bg-slate-50/70 text-slate-900"
+      className="text-slate-900"
     >
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
-        <div className="border-x border-b border-slate-200/80 bg-white px-5 py-16 sm:px-8 sm:py-24">
+        <div className="border-x border-b border-slate-200/80 bg-white/40 px-5 py-16 backdrop-blur-[2px] sm:px-8 sm:py-24">
           <ScrollReveal>
             <div data-reveal className="flex flex-col gap-3">
               <h2

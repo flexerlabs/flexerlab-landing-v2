@@ -22,7 +22,7 @@ export function IntroductionSection() {
   return (
     <section
       aria-labelledby="intro-heading"
-      className="bg-white text-slate-900"
+      className="text-slate-900"
     >
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         <div className="border-x border-b border-slate-200/80 px-5 py-16 sm:px-8 sm:py-24">

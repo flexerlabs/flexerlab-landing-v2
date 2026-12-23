@@ -1,0 +1,14 @@
+Flexerlabs – Brand Colour Palette & Theme System
+
+1. Primary Brand Colours
+Colour Name
+
+HEX Code - #173da8
+
+2. Secondary color
+
+HEX code - #fcfcfd
+
+
+brand story 
+At Flexerlabs, we believe great ideas deserve great technology. We are a technology and product-building company focused on turning ambitious ideas into meaningful digital experiences. From AI-powered solutions to modern web applications and innovative digital products, we combine creativity, engineering, and design to build technology that makes a difference.

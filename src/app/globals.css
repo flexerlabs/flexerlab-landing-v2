@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --bg-page: #ffffff;
+  --bg-page: #eef2f9;
   --hero-cobalt-top: #173ca6;
   --hero-cobalt-mid: #1e47c2;
   --hero-cobalt-bot: #2a58d9;
@@ -98,6 +98,7 @@
 
 html {
   scroll-padding-block-start: 4.75rem;
+  background-color: var(--bg-page);
 }
 
 body {
@@ -147,6 +148,109 @@ body {
       var(--hero-cobalt-mid) 56%,
       var(--hero-cobalt-bot) 100%
     );
+}
+
+/* Porcelain, sky & cobalt noise-gradient canvas */
+.noise-gradient-bg {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg-page);
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(
+      60% 45% at 12% 8%,
+      rgb(147 197 253 / 0.42) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      55% 40% at 88% 16%,
+      rgb(30 71 194 / 0.14) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      65% 50% at 50% 42%,
+      rgb(255 255 255 / 0.72) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      50% 40% at 18% 66%,
+      rgb(253 224 71 / 0.14) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      60% 45% at 84% 78%,
+      rgb(96 165 250 / 0.28) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      55% 40% at 32% 96%,
+      rgb(30 71 194 / 0.12) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      #f6f9ff 0%,
+      #eef3fb 28%,
+      #f7f9fd 54%,
+      #edf2fa 78%,
+      #e9eff8 100%
+    );
+}
+
+.noise-gradient-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.55' intercept='-0.275'/%3E%3CfeFuncG type='linear' slope='1.55' intercept='-0.275'/%3E%3CfeFuncB type='linear' slope='1.55' intercept='-0.275'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  opacity: 0.28;
+  mix-blend-mode: soft-light;
+}
+
+/* Distinct midnight-cobalt noise gradient for footer separation */
+.footer-gradient-bg {
+  position: relative;
+  isolation: isolate;
+  background-color: #0b142c;
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(
+      55% 85% at 14% 100%,
+      rgb(30 71 194 / 0.48) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      48% 75% at 88% 12%,
+      rgb(96 165 250 / 0.22) 0%,
+      transparent 66%
+    ),
+    radial-gradient(
+      40% 55% at 52% 0%,
+      rgb(253 224 71 / 0.06) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      #0b142c 0%,
+      #101d42 52%,
+      #142a63 100%
+    );
+}
+
+.footer-gradient-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.55' intercept='-0.275'/%3E%3CfeFuncG type='linear' slope='1.55' intercept='-0.275'/%3E%3CfeFuncB type='linear' slope='1.55' intercept='-0.275'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
 }
 
 /* Subtle architectural grid markers inside hero rails */
@@ -338,6 +442,17 @@ body {
     background: Canvas;
     color: CanvasText;
     border-block-end: 1px solid CanvasText;
+  }
+
+  .noise-gradient-bg,
+  .footer-gradient-bg {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .noise-gradient-bg::before,
+  .footer-gradient-bg::before {
+    display: none;
   }
 
   .cta-primary,

@@ -6,7 +6,7 @@ export function LogoSection() {
   return (
     <section
       aria-label={`${SITE_CONFIG.name} brand showcase`}
-      className="relative overflow-x-clip bg-white text-slate-950"
+      className="relative overflow-x-clip text-slate-950"
     >
       {/* Upper white stage with oversized chrome logo resting on the horizon line */}
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
@@ -71,7 +71,7 @@ export function LogoSection() {
       </div>
 
       {/* Lower studio surface below the horizon line */}
-      <div className="relative border-t border-slate-200/90 bg-[#f6f7f9]">
+      <div className="relative border-t border-slate-200/90 bg-slate-900/[0.03]">
         {/* Soft ambient ground shadow cast by the chrome wordmark */}
         <div
           aria-hidden="true"

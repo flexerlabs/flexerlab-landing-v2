@@ -105,7 +105,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="bg-white text-slate-900">
+      <div className="text-slate-900">
         <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-4 border-x border-b border-slate-200/80 px-5 py-5 text-[14px] text-slate-600 sm:px-8 lg:text-[15px]">
             <p className="font-medium text-slate-900">

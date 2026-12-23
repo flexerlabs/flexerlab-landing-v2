@@ -73,9 +73,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section aria-labelledby="process-heading" className="bg-slate-50/70">
+      <section aria-labelledby="process-heading">
         <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
-          <div className="border-x border-b border-slate-200/80 bg-white px-5 py-14 sm:px-8 sm:py-20">
+          <div className="border-x border-b border-slate-200/80 bg-white/40 px-5 py-14 backdrop-blur-[2px] sm:px-8 sm:py-20">
             <ScrollReveal>
               <div data-reveal className="max-w-[54ch]">
                 <h2

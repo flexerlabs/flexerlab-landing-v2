@@ -15,7 +15,7 @@ export function SubpageWrapper({
   children,
 }: SubpageWrapperProps) {
   return (
-    <div className="flex min-h-full flex-1 flex-col bg-white">
+    <div className="flex min-h-full flex-1 flex-col">
       <div className="hero-stage relative overflow-x-clip text-white">
         
         <Header />
@@ -55,7 +55,7 @@ export function SubpageWrapper({
         </div>
       </div>
 
-      <main className="flex-1 bg-white text-slate-900">{children}</main>
+      <main className="flex-1 text-slate-900">{children}</main>
 
       <Footer />
     </div>

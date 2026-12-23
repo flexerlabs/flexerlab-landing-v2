@@ -1,14 +1,14 @@
 import { Footer } from "@/components/layout/Footer";
-import { CtaSection } from "./_components/cta-section";
-import { FaqSection } from "./_components/faq-section";
-import { FeaturesSection } from "./_components/features-section";
-import { HeroSection } from "./_components/hero-section";
-import { IntroductionSection } from "./_components/introduction-section";
-import { LogoSection } from "./_components/logo-section";
-import { ProjectsGridSection } from "./_components/projects-grid-section";
-import { ShowcaseSection } from "./_components/showcase-section";
-import { ServicePricingSection } from "./_components/service-pricing-section";
-import { TestimonialsSection } from "./_components/testimonials-section";
+import { CtaSection } from "./components/cta-section";
+import { FaqSection } from "./components/faq-section";
+import { FeaturesSection } from "./components/features-section";
+import { HeroSection } from "./components/hero-section";
+import { IntroductionSection } from "./components/introduction-section";
+import { LogoSection } from "./components/logo-section";
+import { ProjectsGridSection } from "./components/projects-grid-section";
+import { ShowcaseSection } from "./components/showcase-section";
+import { ServicePricingSection } from "./components/service-pricing-section";
+import { TestimonialsSection } from "./components/testimonials-section";
 import { Header } from "@/components/layout/Header";
 
 export default function Home() {
@@ -21,7 +21,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex flex-1 flex-col bg-white">
+    <div className="flex flex-1 flex-col">
       <Header />
       <main>
         <div className="hero-stage relative overflow-x-clip text-white">

@@ -8,10 +8,10 @@ export function ProjectsGridSection() {
     <section
       id="works-grid"
       aria-labelledby="works-grid-heading"
-      className="bg-white text-slate-900"
+      className="text-slate-900"
     >
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
-        <div className="border-x border-b border-slate-200/80 bg-white">
+        <div className="border-x border-b border-slate-200/80 bg-white/35 backdrop-blur-[2px]">
           <ScrollReveal>
             <div
               data-reveal
@@ -43,7 +43,7 @@ export function ProjectsGridSection() {
                   <article
                     key={project.id}
                     data-reveal
-                    className="group flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-slate-200/90 bg-slate-50/55 p-4 transition-colors hover:border-slate-300 sm:p-5"
+                    className="group flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-slate-200/90 bg-white/65 p-4 transition-colors hover:border-slate-300 sm:p-5"
                   >
                     <Link
                       href={`/projects#${project.slug}`}

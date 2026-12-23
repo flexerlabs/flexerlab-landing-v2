@@ -8,7 +8,7 @@ export function ShowcaseSection() {
   return (
     <section
       aria-labelledby="showcase-heading"
-      className="bg-white text-slate-900"
+      className="text-slate-900"
     >
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         <div className="border-x border-b border-slate-200/80 px-5 py-16 sm:px-8 sm:py-24">
@@ -42,7 +42,7 @@ export function ShowcaseSection() {
                 <article
                   key={project.id}
                   data-reveal
-                  className="grid gap-8 rounded-2xl border border-slate-200/90 bg-slate-50/50 p-6 sm:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center"
+                  className="grid gap-8 rounded-2xl border border-slate-200/90 bg-white/60 p-6 backdrop-blur-[2px] sm:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center"
                 >
                   <div className="flex flex-col gap-4">
                     <div className="flex flex-wrap items-center gap-3 text-[13.5px] text-slate-500 lg:text-[14.5px]">

@@ -27,7 +27,7 @@ export function FaqSection() {
   };
 
   return (
-    <section aria-labelledby="faq-heading" className="bg-white text-slate-900">
+    <section aria-labelledby="faq-heading" className="text-slate-900">
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         <div className="border-x border-b border-slate-200/80 px-5 py-16 sm:px-8 sm:py-24">
           <ScrollReveal className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">

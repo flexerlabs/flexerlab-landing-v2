@@ -5,16 +5,16 @@ import { LEGAL_NAV_LINKS, PRIMARY_NAV_LINKS, SITE_CONFIG } from "@/db/data";
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200/80 bg-white text-slate-900">
+    <footer className="footer-gradient-bg mt-auto border-t border-white/15 text-white">
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
-        <div className="border-x border-slate-200/80 px-5 py-12 sm:px-8 sm:py-16">
+        <div className="border-x border-white/12 px-5 py-12 sm:px-8 sm:py-16">
           <div className="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,0.8fr))]">
             <div className="flex flex-col gap-4">
               <Link
                 href="/"
-                className="inline-flex w-fit items-center gap-2.5 rounded-lg text-slate-950"
+                className="inline-flex w-fit items-center gap-2.5 rounded-lg text-white"
               >
-                <Image src="/logo/logo.png" alt="FlexerLab" width={20} height={0} className="invert" />
+                <Image src="/logo/logo.png" alt="FlexerLab" width={20} height={20} />
                 {/* <svg
                   width="22"
                   height="22"
@@ -36,20 +36,20 @@ export function Footer() {
                     fill="#1e47c2"
                   />
                 </svg> */}
-                <span className="text-[16px] font-semibold tracking-[-0.02em] text-slate-950">
+                <span className="text-[16px] font-semibold tracking-[-0.02em] text-white">
                   {SITE_CONFIG.name}
                 </span>
               </Link>
-              <p className="max-w-[38ch] text-[15px] leading-[1.6] text-slate-600 lg:text-[15.5px]">
+              <p className="max-w-[38ch] text-[15px] leading-[1.6] text-slate-300 lg:text-[15.5px]">
                 {SITE_CONFIG.description}
               </p>
-              <p className="text-[13.5px] text-slate-500 lg:text-[14.5px]">
+              <p className="text-[13.5px] text-slate-400 lg:text-[14.5px]">
                 {SITE_CONFIG.location}
               </p>
             </div>
 
             <nav aria-label="Footer navigation" className="flex flex-col gap-3">
-              <h2 className="text-[13.5px] font-semibold text-slate-950 lg:text-[14.5px]">
+              <h2 className="text-[13.5px] font-semibold text-white lg:text-[14.5px]">
                 Company
               </h2>
               <ul className="flex flex-col gap-2">
@@ -57,7 +57,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex min-h-8 items-center text-[14.5px] text-slate-600 transition-colors hover:text-[#1e47c2] lg:text-[15px]"
+                      className="inline-flex min-h-8 items-center text-[14.5px] text-slate-300 transition-colors hover:text-[#93c5fd] lg:text-[15px]"
                     >
                       {link.label}
                     </Link>
@@ -67,7 +67,7 @@ export function Footer() {
             </nav>
 
             <nav aria-label="Legal navigation" className="flex flex-col gap-3">
-              <h2 className="text-[13.5px] font-semibold text-slate-950 lg:text-[14.5px]">
+              <h2 className="text-[13.5px] font-semibold text-white lg:text-[14.5px]">
                 Legal
               </h2>
               <ul className="flex flex-col gap-2">
@@ -75,7 +75,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex min-h-8 items-center text-[14.5px] text-slate-600 transition-colors hover:text-[#1e47c2] lg:text-[15px]"
+                      className="inline-flex min-h-8 items-center text-[14.5px] text-slate-300 transition-colors hover:text-[#93c5fd] lg:text-[15px]"
                     >
                       {link.label}
                     </Link>
@@ -85,14 +85,14 @@ export function Footer() {
             </nav>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-6 text-[13.5px] text-slate-500 lg:text-[14.5px]">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-6 text-[13.5px] text-slate-400 lg:text-[14.5px]">
             <p>
               &copy; {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}. All rights
               reserved.
             </p>
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="font-medium text-slate-700 transition-colors hover:text-[#1e47c2]"
+              className="font-medium text-slate-200 transition-colors hover:text-[#93c5fd]"
             >
               {SITE_CONFIG.email}
             </a>

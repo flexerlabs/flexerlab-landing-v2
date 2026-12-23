@@ -9,8 +9,8 @@ export default function ContactUsPage() {
       title="Start a conversation."
       description="Tell us what you are building or modernizing. You will hear back directly from a senior engineer within one business day."
     >
-      <section aria-label="Contact details and inquiry form">
-        <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
+
+        <section className="mx-auto max-w-[1160px] px-4 sm:px-6" aria-label="Contact details and inquiry form">
           <div className="grid gap-12 border-x border-b border-slate-200/80 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
             <div>
               <Suspense
@@ -79,8 +79,8 @@ export default function ContactUsPage() {
               </div>
             </aside>
           </div>
-        </div>
-      </section>
+        </section >
+      
     </SubpageWrapper>
   );
 }

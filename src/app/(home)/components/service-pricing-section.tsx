@@ -80,10 +80,10 @@ export function ServicePricingSection() {
     <section
       id="pricing"
       aria-labelledby="service-pricing-heading"
-      className="bg-white text-slate-900"
+      className="text-slate-900"
     >
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
-        <div className="border-x border-b border-slate-200/80 bg-white">
+        <div className="border-x border-b border-slate-200/80 bg-white/35 backdrop-blur-[2px]">
           <ScrollReveal>
             <div
               data-reveal
@@ -123,7 +123,7 @@ export function ServicePricingSection() {
                       className={
                         isFeatured
                           ? "relative flex min-w-0 flex-col justify-between gap-8 overflow-hidden rounded-2xl border border-[#1e47c2]/25 bg-[#173ca6] p-6 text-white sm:p-8"
-                          : "relative flex min-w-0 flex-col justify-between gap-8 rounded-2xl border border-slate-200/90 bg-slate-50/55 p-6 text-slate-900 sm:p-8"
+                          : "relative flex min-w-0 flex-col justify-between gap-8 rounded-2xl border border-slate-200/90 bg-white/65 p-6 text-slate-900 sm:p-8"
                       }
                     >
                       {isFeatured && (
