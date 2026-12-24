@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site.config";
-import { LEGAL_NAV_LINKS, PRIMARY_NAV_LINKS, SITE_CONFIG } from "@/db/data";
+import { DATABASE, LEGAL_NAV_LINKS, PRIMARY_NAV_LINKS, } from "@/db/data";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = (siteConfig.frontendUrl || SITE_CONFIG.url).replace(
+  const siteDatabase = DATABASE.site
+  const baseUrl = (siteConfig.frontendUrl || siteDatabase.url).replace(
     /\/$/,
     ""
   );

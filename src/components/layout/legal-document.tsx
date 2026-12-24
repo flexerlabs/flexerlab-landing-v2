@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
-import { LEGAL_NAV_LINKS, SITE_CONFIG } from "@/db/data";
+import { DATABASE } from "@/db/data";
+
 
 export interface LegalSection {
   id: string;
@@ -23,6 +24,7 @@ export function LegalDocument({
   currentPath,
   sections,
 }: LegalDocumentProps) {
+  const siteData = DATABASE.site
   return (
     <SubpageWrapper title={title} description={description}>
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
@@ -51,7 +53,7 @@ export function LegalDocument({
                 Policies
               </h2>
               <ul className="mt-3 flex flex-col gap-2">
-                {LEGAL_NAV_LINKS.map((link) => {
+            {/* {siteData..map((link) => {
                   const isCurrent = link.href === currentPath;
                   return (
                     <li key={link.href}>
@@ -67,7 +69,7 @@ export function LegalDocument({
                       </Link>
                     </li>
                   );
-                })}
+                })} */}
               </ul>
             </nav>
           </aside>
@@ -98,10 +100,10 @@ export function LegalDocument({
             <div className="mt-12 border-t border-slate-200/80 pt-6 text-[14px] text-slate-600">
               Questions about this policy? Contact{" "}
               <a
-                href={`mailto:${SITE_CONFIG.email}`}
+                href={`mailto:${siteData.email}`}
                 className="font-semibold text-[#1e47c2] underline-offset-4 hover:underline"
               >
-                {SITE_CONFIG.email}
+                {siteData.email}
               </a>
               .
             </div>

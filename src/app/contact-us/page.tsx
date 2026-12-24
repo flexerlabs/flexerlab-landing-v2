@@ -1,9 +1,10 @@
 import { Suspense } from "react";
 import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
-import { CONTACT_DETAILS } from "@/db/data";
+import { CONTACT_DETAILS, DATABASE } from "@/db/data";
 import { ContactForm } from "./_components/contact-form";
 
 export default function ContactUsPage() {
+  const contactData = DATABASE.contact
   return (
     <SubpageWrapper
       title="Start a conversation."
@@ -54,14 +55,7 @@ export default function ContactUsPage() {
                       {CONTACT_DETAILS.responseTime}
                     </dd>
                   </div>
-                  <div>
-                    <dt className="text-[13px] font-medium text-slate-500 lg:text-[13.5px]">
-                      Operating hubs
-                    </dt>
-                    <dd className="mt-0.5 text-slate-800">
-                      {CONTACT_DETAILS.location}
-                    </dd>
-                  </div>
+                  
                 </dl>
               </div>
 

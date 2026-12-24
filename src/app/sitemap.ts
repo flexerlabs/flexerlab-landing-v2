@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site.config";
-import { LEGAL_NAV_LINKS, PRIMARY_NAV_LINKS, SITE_CONFIG } from "@/db/data";
+import  { DATABASE, } from "@/db/data";
 
 const ROUTE_META: Record<
   string,
@@ -19,7 +19,9 @@ const ROUTE_META: Record<
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (siteConfig.frontendUrl || SITE_CONFIG.url).replace(
+  const siteDatabase = DATABASE.site
+  const siteNavigation = DATABASE.navigation
+  const baseUrl = (siteConfig.frontendUrl || siteDatabase.url).replace(
     /\/$/,
     ""
   );
@@ -27,8 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes = Array.from(
     new Set([
-      ...PRIMARY_NAV_LINKS.map((link) => link.href),
-      ...LEGAL_NAV_LINKS.map((link) => link.href),
+      ...siteNavigation.primary.map((link) => link.href),
+      ...siteNavigation.legal.map((link) => link.href),
     ])
   );
 

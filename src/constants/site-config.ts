@@ -1,12 +1,8 @@
 export {
-  SITE_CONFIG,
   CONTACT_DETAILS,
   PRIMARY_NAV_LINKS,
   LEGAL_NAV_LINKS,
 
-  
-  
-  
   PROCESS_STEPS,
 
   TESTIMONIALS_DATA,
@@ -18,7 +14,7 @@ export {
   type ContactDetails,
   type NavLink,
   type SocialLink,
-  type OfficeHub,
+ 
   type ServiceItem,
   
   type ProcessStep,
