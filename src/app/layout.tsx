@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Figtree } from "next/font/google";
 import "./globals.css";
 import { InitialLoader } from "@/components/layout/initial-loader";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { cn } from "@/lib/utils";
 import { siteMetaData } from "@/db/site-data";
 import { GoogleTagManager } from '@next/third-parties/google'
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="noise-gradient-bg flex min-h-dvh flex-col font-sans text-slate-900">
         <InitialLoader />
         {children}
+        <WhatsAppButton />
         {siteConfig.google.gtm && <GoogleTagManager gtmId={siteConfig.google.gtm} />}
       </body>
     </html>

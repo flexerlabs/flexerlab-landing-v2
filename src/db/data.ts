@@ -14,11 +14,17 @@ export interface SocialLink {
   readonly href: string;
 }
 
+export interface WhatsAppContact {
+  readonly number: string;
+  readonly message: string;
+}
+
 export interface ContactDetails {
   readonly email: string;
   readonly supportEmail: string;
   readonly responseTime: string;
   readonly availability: string;
+  readonly whatsapp: WhatsAppContact;
   readonly nextSteps: readonly string[];
 }
 
@@ -28,7 +34,6 @@ export interface SiteConfig {
   readonly description: string;
   readonly url: string;
   readonly email: string;
- 
   readonly responseTime: string;
   readonly copyrightYear: number;
 }
@@ -67,10 +72,6 @@ export interface DeliveryStandard {
   readonly value: string;
 }
 
-
-
-
-
 export interface ContactFormOptions {
   readonly serviceScopes: readonly string[];
   readonly timelines: readonly string[];
@@ -92,6 +93,12 @@ export const CONTACT_DETAILS: ContactDetails = {
   supportEmail: "support@flexerlabs.com",
   responseTime: SITE_DETAILS.responseTime,
   availability: "Accepting Q2 & Q3 engineering engagements",
+  whatsapp: {
+    // Replace with your WhatsApp business number in international format (digits only, e.g. "919876543210")
+    // or set NEXT_PUBLIC_WHATSAPP_NUMBER in your environment.
+    number: "910000000000",
+    message: "Hi FlexerLabs, I'd like to discuss a project.",
+  },
   
   nextSteps: [
     "We review your brief and current architecture.",

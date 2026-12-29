@@ -3,9 +3,11 @@ import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
 import { siteConfig } from "@/config/site.config";
 import { DATABASE, PROCESS_STEPS } from "@/db/data";
+import { CalendlyEmbed } from "./_components/calendly-embed";
 
 export default function ServicesPage() {
-  const calendlyUrl = siteConfig.meeting.meetingLink || "https://calendly.com";
+  const calendlyUrl =
+    siteConfig.meeting.meetingLink || "https://calendly.com/flexerrlabs/30min";
 
   return (
     <SubpageWrapper
@@ -161,6 +163,31 @@ export default function ServicesPage() {
                 >
                   Book a Scoping Call
                 </Link>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="schedule-call" aria-labelledby="schedule-call-heading" className="scroll-mt-24">
+        <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
+          <div className="border-x border-b border-slate-200/80 px-5 py-14 sm:px-8 sm:py-20">
+            <ScrollReveal>
+              <div data-reveal className="max-w-[54ch]">
+                <h2
+                  id="schedule-call-heading"
+                  className="text-[clamp(1.5rem,2.8vw,2.15rem)] leading-[1.15] font-semibold tracking-[-0.025em] text-slate-950"
+                >
+                  Schedule a scoping call
+                </h2>
+                <p className="mt-3 text-[15.5px] leading-[1.6] text-slate-600">
+                  Pick a time directly on our calendar to walk through your
+                  architecture, timeline, and delivery goals.
+                </p>
+              </div>
+
+              <div data-reveal className="mt-10">
+                <CalendlyEmbed url={siteConfig.meeting.meetingLink} />
               </div>
             </ScrollReveal>
           </div>

@@ -26,7 +26,7 @@ export interface ProjectMetric {
 
 export const PROJECTS_DATA: ProjectCaseStudy[] = [
   {
-    id: "meridian-console",
+    id: "1",
     slug: "meridian-cloud-console",
     title: "Meridian Cloud Console",
     client: "Meridian Compute",

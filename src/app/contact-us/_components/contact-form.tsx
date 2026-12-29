@@ -4,34 +4,20 @@ import { useEffect, useId, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { CONTACT_FORM_OPTIONS } from "@/db/data";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-
-const contactSchema = z.object({
-  fullName: z
-    .string()
-    .trim()
-    .min(2, "Enter your full name (at least 2 characters)."),
-  email: z
-    .string()
-    .trim()
-    .email("Enter a valid work email address (e.g., name@company.com)."),
-  company: z.string().trim().optional(),
-  serviceScope: z
-    .string()
-    .min(1, "Select the primary area you need help with."),
-  timeline: z.string().min(1, "Select your target timeline."),
-  details: z
-    .string()
-    .trim()
-    .min(20, "Share at least 20 characters about your project or goals."),
-});
-
-type ContactFormValues = z.infer<typeof contactSchema>;
+import {
+  contactSchema,
+  type ContactFormValues,
+} from "@/lib/validations/contact";
 
 const SERVICE_OPTIONS = CONTACT_FORM_OPTIONS.serviceScopes;
 
@@ -42,6 +28,7 @@ export function ContactForm() {
   const topicParam = searchParams.get("topic") ?? "";
   const reducedMotion = useReducedMotion();
   const [submittedName, setSubmittedName] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const formId = useId();
   const nameId = `${formId}-name`;
@@ -75,12 +62,13 @@ export function ContactForm() {
   });
 
   const {
-    register,
     handleSubmit,
     setValue,
+    setError,
     reset,
-    formState: { errors, isSubmitting },
-  } = form
+    formState: { isSubmitting },
+  } = form;
+  
   useEffect(() => {
     if (matchedScope) {
       setValue("serviceScope", matchedScope);
@@ -88,9 +76,51 @@ export function ContactForm() {
   }, [matchedScope, setValue]);
 
   const onSubmit = async (values: ContactFormValues) => {
-    await new Promise((resolve) => setTimeout(resolve, 350));
-    setSubmittedName(values.fullName);
-    reset();
+    setSubmitError(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(values),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        fieldErrors?: Partial<Record<keyof ContactFormValues, string[]>>;
+      } | null;
+
+      if (!response.ok || !data?.ok) {
+        if (data?.fieldErrors) {
+          (
+            Object.entries(data.fieldErrors) as Array<
+              [keyof ContactFormValues, string[] | undefined]
+            >
+          ).forEach(([field, messages]) => {
+            const firstMessage = messages?.[0];
+            if (firstMessage) {
+              setError(field, { type: "server", message: firstMessage });
+            }
+          });
+        }
+
+        setSubmitError(
+          data?.error ??
+            "Unable to send your inquiry right now. Please try again or email us directly."
+        );
+        return;
+      }
+
+      setSubmittedName(values.fullName);
+      reset();
+    } catch {
+      setSubmitError(
+        "Unable to send your inquiry right now. Please check your connection and try again."
+      );
+    }
   };
 
   if (submittedName) {
@@ -140,203 +170,226 @@ export function ContactForm() {
         control={form.control}
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid} className="gap-2">
-            <FieldLabel htmlFor="form-rhf-demo-title">
+            <FieldLabel
+              htmlFor={nameId}
+              className="text-[14px] font-medium text-slate-900"
+            >
               Full name <span aria-hidden="true" className="text-[#1e47c2]">*</span>
             </FieldLabel>
             <Input
               {...field}
-              id="name"
+              id={nameId}
+              type="text"
               autoComplete="name"
               enterKeyHint="next"
               aria-invalid={fieldState.invalid}
-              placeholder="Login button not working on mobile"
+              aria-describedby={
+                fieldState.invalid ? `${nameId}-error` : undefined
+              }
               className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus-visible:border-[#1e47c2] aria-[invalid=true]:border-red-600"
             />
             {fieldState.invalid && (
-              <FieldError errors={[fieldState.error]} className="text-[13.5px] font-medium text-red-700" />
+              <FieldError
+                id={`${nameId}-error`}
+                errors={[fieldState.error]}
+                className="text-[13.5px] font-medium text-red-700"
+              />
             )}
           </Field>
         )}
       />
 
-      <div className="flex flex-col gap-2">
-        <label
-          htmlFor={nameId}
-          className="text-[14px] font-medium text-slate-900"
-        >
-          Full name <span aria-hidden="true" className="text-[#1e47c2]">*</span>
-        </label>
-        <input
-          id={nameId}
-          type="text"
-          autoComplete="name"
-          enterKeyHint="next"
-          aria-invalid={Boolean(errors.fullName)}
-          aria-describedby={errors.fullName ? `${nameId}-error` : undefined}
-          {...register("fullName")}
-          className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus-visible:border-[#1e47c2] aria-[invalid=true]:border-red-600"
-        />
-        {errors.fullName ? (
-          <p
-            id={`${nameId}-error`}
-            role="alert"
-            className="text-[13.5px] font-medium text-red-700"
-          >
-            {errors.fullName.message}
-          </p>
-        ) : null}
-      </div>
+      <Controller
+        name="email"
+        control={form.control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid} className="gap-2">
+            <FieldLabel
+              htmlFor={emailId}
+              className="text-[14px] font-medium text-slate-900"
+            >
+              Work email <span aria-hidden="true" className="text-[#1e47c2]">*</span>
+            </FieldLabel>
+            <Input
+              {...field}
+              id={emailId}
+              type="email"
+              autoComplete="email"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              enterKeyHint="next"
+              aria-invalid={fieldState.invalid}
+              aria-describedby={
+                fieldState.invalid ? `${emailId}-error` : undefined
+              }
+              className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus-visible:border-[#1e47c2] aria-[invalid=true]:border-red-600"
+            />
+            {fieldState.invalid && (
+              <FieldError
+                id={`${emailId}-error`}
+                errors={[fieldState.error]}
+                className="text-[13.5px] font-medium text-red-700"
+              />
+            )}
+          </Field>
+        )}
+      />
 
-      <div className="flex flex-col gap-2">
-        <label
-          htmlFor={emailId}
-          className="text-[14px] font-medium text-slate-900"
-        >
-          Work email <span aria-hidden="true" className="text-[#1e47c2]">*</span>
-        </label>
-        <input
-          id={emailId}
-          type="email"
-          autoComplete="email"
-          autoCorrect="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          enterKeyHint="next"
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? `${emailId}-error` : undefined}
-          {...register("email")}
-          className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus-visible:border-[#1e47c2] aria-[invalid=true]:border-red-600"
-        />
-        {errors.email ? (
-          <p
-            id={`${emailId}-error`}
-            role="alert"
-            className="text-[13.5px] font-medium text-red-700"
-          >
-            {errors.email.message}
-          </p>
-        ) : null}
-      </div>
+      <Controller
+        name="company"
+        control={form.control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid} className="gap-2">
+            <FieldLabel
+              htmlFor={companyId}
+              className="text-[14px] font-medium text-slate-900"
+            >
+              Company or team
+            </FieldLabel>
+            <Input
+              {...field}
+              value={field.value ?? ""}
+              id={companyId}
+              type="text"
+              autoComplete="organization"
+              enterKeyHint="next"
+              aria-invalid={fieldState.invalid}
+              className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus-visible:border-[#1e47c2]"
+            />
+          </Field>
+        )}
+      />
 
-      <div className="flex flex-col gap-2">
-        <label
-          htmlFor={companyId}
-          className="text-[14px] font-medium text-slate-900"
-        >
-          Company or team
-        </label>
-        <input
-          id={companyId}
-          type="text"
-          autoComplete="organization"
-          enterKeyHint="next"
-          {...register("company")}
-          className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus-visible:border-[#1e47c2]"
-        />
-      </div>
+      <Controller
+        name="serviceScope"
+        control={form.control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid} className="gap-2">
+            <FieldLabel
+              htmlFor={scopeId}
+              className="text-[14px] font-medium text-slate-900"
+            >
+              Primary focus{" "}
+              <span aria-hidden="true" className="text-[#1e47c2]">*</span>
+            </FieldLabel>
+            <select
+              {...field}
+              id={scopeId}
+              aria-invalid={fieldState.invalid}
+              aria-describedby={
+                fieldState.invalid ? `${scopeId}-error` : undefined
+              }
+              className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 focus-visible:border-[#1e47c2] aria-[invalid=true]:border-red-600"
+            >
+              <option value="">Select a service area</option>
+              {SERVICE_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            {fieldState.invalid && (
+              <FieldError
+                id={`${scopeId}-error`}
+                errors={[fieldState.error]}
+                className="text-[13.5px] font-medium text-red-700"
+              />
+            )}
+          </Field>
+        )}
+      />
 
-      <div className="flex flex-col gap-2">
-        <label
-          htmlFor={scopeId}
-          className="text-[14px] font-medium text-slate-900"
-        >
-          Primary focus{" "}
-          <span aria-hidden="true" className="text-[#1e47c2]">*</span>
-        </label>
-        <select
-          id={scopeId}
-          aria-invalid={Boolean(errors.serviceScope)}
-          aria-describedby={errors.serviceScope ? `${scopeId}-error` : undefined}
-          {...register("serviceScope")}
-          className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 focus-visible:border-[#1e47c2] aria-[invalid=true]:border-red-600"
-        >
-          <option value="">Select a service area</option>
-          {SERVICE_OPTIONS.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-        {errors.serviceScope ? (
-          <p
-            id={`${scopeId}-error`}
-            role="alert"
-            className="text-[13.5px] font-medium text-red-700"
-          >
-            {errors.serviceScope.message}
-          </p>
-        ) : null}
-      </div>
+      <Controller
+        name="timeline"
+        control={form.control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid} className="gap-2">
+            <FieldLabel
+              htmlFor={timelineId}
+              className="text-[14px] font-medium text-slate-900"
+            >
+              Target timeline{" "}
+              <span aria-hidden="true" className="text-[#1e47c2]">*</span>
+            </FieldLabel>
+            <select
+              {...field}
+              id={timelineId}
+              aria-invalid={fieldState.invalid}
+              aria-describedby={
+                fieldState.invalid ? `${timelineId}-error` : undefined
+              }
+              className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 focus-visible:border-[#1e47c2] aria-[invalid=true]:border-red-600"
+            >
+              <option value="">Select a timeline</option>
+              {TIMELINE_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            {fieldState.invalid && (
+              <FieldError
+                id={`${timelineId}-error`}
+                errors={[fieldState.error]}
+                className="text-[13.5px] font-medium text-red-700"
+              />
+            )}
+          </Field>
+        )}
+      />
 
-      <div className="flex flex-col gap-2">
-        <label
-          htmlFor={timelineId}
-          className="text-[14px] font-medium text-slate-900"
-        >
-          Target timeline{" "}
-          <span aria-hidden="true" className="text-[#1e47c2]">*</span>
-        </label>
-        <select
-          id={timelineId}
-          aria-invalid={Boolean(errors.timeline)}
-          aria-describedby={
-            errors.timeline ? `${timelineId}-error` : undefined
-          }
-          {...register("timeline")}
-          className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 focus-visible:border-[#1e47c2] aria-[invalid=true]:border-red-600"
-        >
-          <option value="">Select a timeline</option>
-          {TIMELINE_OPTIONS.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-        {errors.timeline ? (
-          <p
-            id={`${timelineId}-error`}
-            role="alert"
-            className="text-[13.5px] font-medium text-red-700"
-          >
-            {errors.timeline.message}
-          </p>
-        ) : null}
-      </div>
+      <Controller
+        name="details"
+        control={form.control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid} className="gap-2">
+            <FieldLabel
+              htmlFor={detailsId}
+              className="text-[14px] font-medium text-slate-900"
+            >
+              Project goals &amp; context{" "}
+              <span aria-hidden="true" className="text-[#1e47c2]">*</span>
+            </FieldLabel>
+            <FieldDescription
+              id={`${detailsId}-hint`}
+              className="text-[13px] text-slate-500"
+            >
+              Briefly describe your current stack, key deliverables, or
+              constraints (minimum 20 characters).
+            </FieldDescription>
+            <textarea
+              {...field}
+              id={detailsId}
+              rows={5}
+              aria-invalid={fieldState.invalid}
+              aria-describedby={
+                fieldState.invalid
+                  ? `${detailsId}-hint ${detailsId}-error`
+                  : `${detailsId}-hint`
+              }
+              className="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-base text-slate-950 placeholder:text-slate-400 focus-visible:border-[#1e47c2] aria-[invalid=true]:border-red-600"
+            />
+            {fieldState.invalid && (
+              <FieldError
+                id={`${detailsId}-error`}
+                errors={[fieldState.error]}
+                className="text-[13.5px] font-medium text-red-700"
+              />
+            )}
+          </Field>
+        )}
+      />
 
-      <div className="flex flex-col gap-2">
-        <label
-          htmlFor={detailsId}
-          className="text-[14px] font-medium text-slate-900"
+      {submitError ? (
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[14px] font-medium text-red-800"
         >
-          Project goals &amp; context{" "}
-          <span aria-hidden="true" className="text-[#1e47c2]">*</span>
-        </label>
-        <p id={`${detailsId}-hint`} className="text-[13px] text-slate-500">
-          Briefly describe your current stack, key deliverables, or constraints
-          (minimum 20 characters).
-        </p>
-        <textarea
-          id={detailsId}
-          rows={5}
-          aria-invalid={Boolean(errors.details)}
-          aria-describedby={
-            errors.details
-              ? `${detailsId}-hint ${detailsId}-error`
-              : `${detailsId}-hint`
-          }
-          {...register("details")}
-          className="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-base text-slate-950 placeholder:text-slate-400 focus-visible:border-[#1e47c2] aria-[invalid=true]:border-red-600"
-        />
-        {errors.details ? (
-          <p
-            id={`${detailsId}-error`}
-            role="alert"
-            className="text-[13.5px] font-medium text-red-700"
-          >
-            {errors.details.message}
-          </p>
-        ) : null}
-      </div>
+          {submitError}
+        </div>
+      ) : null}
 
       <div className="pt-2">
         <button

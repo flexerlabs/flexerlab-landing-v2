@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
-import { CONTACT_DETAILS, DATABASE } from "@/db/data";
+import { CONTACT_DETAILS } from "@/db/data";
 import { ContactForm } from "./_components/contact-form";
 
 export default function ContactUsPage() {
-  const contactData = DATABASE.contact
+ 
   return (
     <SubpageWrapper
       title="Start a conversation."

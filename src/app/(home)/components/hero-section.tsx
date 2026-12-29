@@ -46,7 +46,7 @@ export function HeroSection() {
               style={{ "--reveal-delay": "60ms" } as React.CSSProperties}
               className="hero-reveal mt-6 max-w-[17ch] text-[clamp(2.35rem,5.2vw,4.15rem)] leading-[1.06] font-semibold tracking-[-0.03em] text-white text-balance focus:outline-none"
             >
-              
+             {siteData.tagline} 
             </h1>
 
             <p
