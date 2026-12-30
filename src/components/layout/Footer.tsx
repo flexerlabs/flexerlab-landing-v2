@@ -3,12 +3,7 @@ import Image from "next/image";
 import { InstagramIcon, Linkedin02Icon, NewTwitterIcon, RedditIcon, YoutubeIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from '@hugeicons/react'
 
-
-
-
 export function Footer() {
-
-
   return (
     <footer className="footer-gradient-bg mt-auto border-t border-white/15 text-white">
       <div className="mx-auto max-w-290 px-4 sm:px-6">

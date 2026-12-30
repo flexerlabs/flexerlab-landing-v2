@@ -20,7 +20,7 @@ export function SubpageWrapper({
         
         <Header />
 
-        <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
+        <div className="mx-auto max-w-290 px-4 sm:px-6">
           <div className="relative border-x border-[var(--hero-rail)] px-5 pt-28 pb-12 sm:px-8 sm:pt-32 sm:pb-16">
             <div
               aria-hidden="true"

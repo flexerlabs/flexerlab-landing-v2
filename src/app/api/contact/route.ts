@@ -19,6 +19,7 @@ export async function POST(request: Request) {
       { status: 400 }
     );
   }
+  debugger
 
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) {

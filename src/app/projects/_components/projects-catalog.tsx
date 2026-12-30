@@ -28,7 +28,7 @@ export function ProjectsCatalog() {
 
   return (
     <div className="relative flex flex-col gap-10 pb-8">
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid content-start gap-6 md:min-h-[720px] md:grid-cols-2">
         <AnimatePresence mode="popLayout" initial={false}>
           {filtered.map((project) => (
             <motion.article
@@ -99,7 +99,7 @@ export function ProjectsCatalog() {
         </AnimatePresence>
       </div>
 
-      <div className="sticky bottom-6 z-20 flex justify-center pt-2">
+      <div className="sticky bottom-6 z-20 mt-auto flex justify-center pt-2">
         <div
           role="group"
           aria-label="Filter projects by category"
