@@ -9,6 +9,14 @@ export const contactSchema = z.object({
     .string()
     .trim()
     .email("Enter a valid work email address (e.g., name@company.com)."),
+  countryCode: z
+    .string()
+    .trim()
+    .min(1, "Select a country code."),
+  phoneNumber: z
+    .string()
+    .trim().min(2, "Enter your Phone Number (at least digits).")
+  ,
   company: z.string().trim().optional(),
   serviceScope: z
     .string()

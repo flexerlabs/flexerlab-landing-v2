@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { CONTACT_FORM_OPTIONS } from "@/db/data";
+import { COUNTRY_CALLING_CODES } from "@/constants/country-codes";
 import {
   Field,
   FieldDescription,
@@ -32,6 +33,8 @@ export function ContactForm() {
   const formId = useId();
   const nameId = `${formId}-name`;
   const emailId = `${formId}-email`;
+  const countryCodeId = `${formId}-country-code`;
+  const phoneId = `${formId}-phone`;
   const companyId = `${formId}-company`;
   const scopeId = `${formId}-scope`;
   const timelineId = `${formId}-timeline`;
@@ -50,6 +53,8 @@ export function ContactForm() {
     defaultValues: {
       fullName: "",
       email: "",
+      countryCode: "+1",
+      phoneNumber: "",
       company: "",
       serviceScope: matchedScope,
       timeline: "",
@@ -67,7 +72,7 @@ export function ContactForm() {
     reset,
     formState: { isSubmitting },
   } = form;
-  
+
   useEffect(() => {
     if (matchedScope) {
       setValue("serviceScope", matchedScope);
@@ -108,7 +113,7 @@ export function ContactForm() {
 
         setSubmitError(
           data?.error ??
-            "Unable to send your inquiry right now. Please try again or email us directly."
+          "Unable to send your inquiry right now. Please try again or email us directly."
         );
         return;
       }
@@ -166,7 +171,7 @@ export function ContactForm() {
 
       <Controller
         name="fullName"
-        
+
         control={form.control}
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid} className="gap-2">
@@ -235,6 +240,65 @@ export function ContactForm() {
           </Field>
         )}
       />
+      <Field className="gap-2">
+        <FieldLabel
+          htmlFor={phoneId}
+          className="text-[14px] font-medium text-slate-900"
+        >
+          Phone Number <span aria-hidden="true" className="text-[#1e47c2]">*</span>
+        </FieldLabel>
+        <div className="flex items-start gap-2.5">
+          <Controller
+            name="countryCode"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <select
+                {...field}
+                id={countryCodeId}
+                aria-label="Country code"
+                aria-invalid={fieldState.invalid}
+                className="min-h-12 w-[132px] shrink-0 truncate rounded-xl border border-slate-300 bg-white px-3 text-base text-slate-950 focus-visible:border-[#1e47c2] aria-[invalid=true]:border-red-600 sm:w-[168px]"
+              >
+                {COUNTRY_CALLING_CODES.map((option) => (
+                  <option key={option.iso} value={option.code}>
+                    {option.name} ({option.code})
+                  </option>
+                ))}
+              </select>
+            )}
+          />
+          <Controller
+            name="phoneNumber"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <div className="flex-1">
+                <Input
+                  {...field}
+                  id={phoneId}
+                  type="tel"
+                  autoComplete="tel-national"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="next"
+                  aria-invalid={fieldState.invalid}
+                  aria-describedby={
+                    fieldState.invalid ? `${phoneId}-error` : undefined
+                  }
+                  className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-950 placeholder:text-slate-400 focus-visible:border-[#1e47c2] aria-[invalid=true]:border-red-600"
+                />
+                {fieldState.invalid && (
+                  <FieldError
+                    id={`${phoneId}-error`}
+                    errors={[fieldState.error]}
+                    className="mt-2 text-[13.5px] font-medium text-red-700"
+                  />
+                )}
+              </div>
+            )}
+          />
+        </div>
+      </Field>
 
       <Controller
         name="company"

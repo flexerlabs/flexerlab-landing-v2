@@ -11,6 +11,7 @@ export const siteConfig = {
         gtm: process.env.GOOGLE_TAG_MANAGER,
     },
     meeting: {
-        meetingLink: process.env.MEETING_LINK
+        meetingLink: process.env.MEETING_LINK,
+        calLink: process.env.NEXT_PUBLIC_CAL_LINK,
     }
 }

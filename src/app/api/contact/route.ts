@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { sendContactEnquiryEmail } from "@/lib/mail/send-contact-email";
 import { contactSchema } from "@/lib/validations/contact";
 
 interface AppsScriptResponse {
@@ -19,8 +20,6 @@ export async function POST(request: Request) {
       { status: 400 }
     );
   }
-  debugger
-
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) {
     const flattened = z.flattenError(parsed.error);
@@ -103,7 +102,15 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json({ ok: true }, { status: 200 });
+    let emailSent = false;
+    try {
+      const emailResult = await sendContactEnquiryEmail(parsed.data);
+      emailSent = emailResult.sent;
+    } catch (emailError) {
+      console.error("Failed to send contact confirmation email.", emailError);
+    }
+
+    return NextResponse.json({ ok: true, emailSent }, { status: 200 });
   } catch (error) {
     console.error("Failed to reach Google Apps Script webhook.", error);
     return NextResponse.json(

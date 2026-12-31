@@ -3,11 +3,16 @@ import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
 import { siteConfig } from "@/config/site.config";
 import { DATABASE, PROCESS_STEPS } from "@/db/data";
-import { CalendlyEmbed } from "./_components/calendly-embed";
+import { CalEmbed } from "./_components/cal-embed";
 
 export default function ServicesPage() {
   const calendlyUrl =
     siteConfig.meeting.meetingLink || "https://calendly.com/flexerrlabs/30min";
+  const calLink =
+    siteConfig.meeting.calLink ||
+    (siteConfig.meeting.meetingLink?.includes("cal.com")
+      ? siteConfig.meeting.meetingLink
+      : "flexerlabs/15-mins-talk-with-flexerlabs");
 
   return (
     <SubpageWrapper
@@ -70,7 +75,7 @@ export default function ServicesPage() {
                       </ul>
                     </div>
                     <div className="mt-5 flex flex-col gap-2.5 border-t border-slate-200/80 pt-4">
-                      <a
+                      <Link
                         href={calendlyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -91,7 +96,7 @@ export default function ServicesPage() {
                           <path d="M4.5 11.5 11.5 4.5" />
                           <path d="M5.5 4.5h6v6" />
                         </svg>
-                      </a>
+                      </Link>
                       <Link
                         href={`/contact-us?topic=${encodeURIComponent(service.title)}`}
                         className="inline-flex min-h-8 items-center justify-center text-[13.5px] font-medium text-[#1e47c2] underline-offset-4 hover:underline"
@@ -187,7 +192,7 @@ export default function ServicesPage() {
               </div>
 
               <div data-reveal className="mt-10">
-                <CalendlyEmbed url={siteConfig.meeting.meetingLink} />
+                <CalEmbed calLink={calLink} />
               </div>
             </ScrollReveal>
           </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { InstagramIcon, Linkedin02Icon, NewTwitterIcon, RedditIcon, YoutubeIcon } from "@hugeicons/core-free-icons";
+import { InstagramIcon, Linkedin02Icon, NewTwitterIcon, RedditIcon, YoutubeIcon,Facebook02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from '@hugeicons/react'
 
 export function Footer() {
@@ -85,6 +85,18 @@ export function Footer() {
                     className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.07] text-slate-200 transition-colors hover:border-[#93c5fd]/60 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93c5fd]/50"
                   >
                     <HugeiconsIcon icon={YoutubeIcon} />
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={"https://www.facebook.com/profile.php?id=61572093370166"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`FlexerLabs on Facebook`}
+                    title={"Facebook"}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.07] text-slate-200 transition-colors hover:border-[#93c5fd]/60 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93c5fd]/50"
+                  >
+                    <HugeiconsIcon icon={Facebook02Icon} />
                   </Link>
                 </li>
 
