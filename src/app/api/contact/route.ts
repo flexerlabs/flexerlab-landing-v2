@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { sendContactEnquiryEmail } from "@/lib/mail/send-contact-email";
+import {
+  sendContactEnquiryEmail,
+  sendContactNotificationEmail,
+} from "@/lib/mail/send-contact-email";
 import { contactSchema } from "@/lib/validations/contact";
 
 interface AppsScriptResponse {
@@ -102,15 +105,36 @@ export async function POST(request: Request) {
       );
     }
 
-    let emailSent = false;
-    try {
-      const emailResult = await sendContactEnquiryEmail(parsed.data);
-      emailSent = emailResult.sent;
-    } catch (emailError) {
-      console.error("Failed to send contact confirmation email.", emailError);
+    const [enquiryEmailOutcome, notificationEmailOutcome] =
+      await Promise.allSettled([
+        sendContactEnquiryEmail(parsed.data),
+        sendContactNotificationEmail(parsed.data),
+      ]);
+
+    const emailSent =
+      enquiryEmailOutcome.status === "fulfilled" &&
+      enquiryEmailOutcome.value.sent;
+    if (enquiryEmailOutcome.status === "rejected") {
+      console.error(
+        "Failed to send contact confirmation email.",
+        enquiryEmailOutcome.reason
+      );
     }
 
-    return NextResponse.json({ ok: true, emailSent }, { status: 200 });
+    const notificationSent =
+      notificationEmailOutcome.status === "fulfilled" &&
+      notificationEmailOutcome.value.sent;
+    if (notificationEmailOutcome.status === "rejected") {
+      console.error(
+        "Failed to send contact notification email.",
+        notificationEmailOutcome.reason
+      );
+    }
+
+    return NextResponse.json(
+      { ok: true, emailSent, notificationSent },
+      { status: 200 }
+    );
   } catch (error) {
     console.error("Failed to reach Google Apps Script webhook.", error);
     return NextResponse.json(

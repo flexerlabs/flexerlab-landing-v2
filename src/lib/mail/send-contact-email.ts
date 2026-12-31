@@ -1,9 +1,13 @@
 import { render } from "@react-email/render";
 import nodemailer from "nodemailer";
+import type { ReactElement } from "react";
 import { siteConfig } from "@/config/site.config";
 import { CONTACT_DETAILS, SITE_DETAILS } from "@/db/data";
 import { ContactEnquiryEmail } from "@/emails/contact-enquiry-email";
+import { ContactNotificationEmail } from "@/emails/contact-notification-email";
 import type { ContactFormValues } from "@/lib/validations/contact";
+
+const NOTIFICATION_RECIPIENT = "flexerrlabs@gmail.com";
 
 export interface SendContactEmailResult {
   sent: boolean;
@@ -36,33 +40,35 @@ function createTransporter() {
   };
 }
 
-/**
- * Renders the React Email confirmation template and sends it to the form submitter.
- */
-export async function sendContactEnquiryEmail(
-  inquiry: ContactFormValues
-): Promise<SendContactEmailResult> {
+async function renderAndSendEmail({
+  element,
+  to,
+  replyTo,
+  subject,
+}: {
+  element: ReactElement;
+  to: string;
+  replyTo: string;
+  subject: string;
+}): Promise<SendContactEmailResult> {
   const mailClient = createTransporter();
   if (!mailClient) {
     console.warn(
-      "Nodemailer SMTP credentials are incomplete; skipping confirmation email."
+      "Nodemailer SMTP credentials are incomplete; skipping email."
     );
     return { sent: false, reason: "SMTP_NOT_CONFIGURED" };
   }
 
-  const meetingLink = siteConfig.meeting.meetingLink?.trim() || undefined;
-  const emailElement = ContactEnquiryEmail({ inquiry, meetingLink });
-
   const [html, text] = await Promise.all([
-    render(emailElement),
-    render(emailElement, { plainText: true }),
+    render(element),
+    render(element, { plainText: true }),
   ]);
 
   const info = await mailClient.transporter.sendMail({
     from: `"${SITE_DETAILS.name}" <${mailClient.user}>`,
-    to: inquiry.email,
-    replyTo: CONTACT_DETAILS.email,
-    subject: `We received your inquiry — ${SITE_DETAILS.name}`,
+    to,
+    replyTo,
+    subject,
     html,
     text,
   });
@@ -71,4 +77,34 @@ export async function sendContactEnquiryEmail(
     sent: true,
     messageId: info.messageId,
   };
+}
+
+/**
+ * Renders the confirmation template and sends it to the form submitter.
+ */
+export async function sendContactEnquiryEmail(
+  inquiry: ContactFormValues
+): Promise<SendContactEmailResult> {
+  const meetingLink = siteConfig.meeting.meetingLink?.trim() || undefined;
+  return renderAndSendEmail({
+    element: ContactEnquiryEmail({ inquiry, meetingLink }),
+    to: inquiry.email,
+    replyTo: CONTACT_DETAILS.email,
+    subject: `We received your inquiry — ${SITE_DETAILS.name}`,
+  });
+}
+
+/**
+ * Renders the internal lead notification template with all enquirer details and sends it to the team.
+ */
+export async function sendContactNotificationEmail(
+  inquiry: ContactFormValues
+): Promise<SendContactEmailResult> {
+  const submittedAt = new Date().toISOString();
+  return renderAndSendEmail({
+    element: ContactNotificationEmail({ inquiry, submittedAt }),
+    to: NOTIFICATION_RECIPIENT,
+    replyTo: inquiry.email,
+    subject: `New Inquiry from ${inquiry.fullName} — ${inquiry.serviceScope}`,
+  });
 }

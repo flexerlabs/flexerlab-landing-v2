@@ -7,8 +7,8 @@ interface CalEmbedProps {
   calLink?: string;
 }
 
-const DEFAULT_CAL_LINK = "flexerlabs/15-mins-talk-with-flexerlabs";
-const CAL_NAMESPACE = "15-mins-talk-with-flexerlabs";
+const DEFAULT_CAL_LINK = "flexerlabs/15-mins-discovery-call";
+const CAL_NAMESPACE = "15-mins-discovery-call";
 
 function normalizeCalLink(raw: string): string {
   const trimmed = raw.trim();

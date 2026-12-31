@@ -1,18 +1,13 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { SubpageWrapper } from "@/components/layout/SubPageWrapper";
-import { siteConfig } from "@/config/site.config";
 import { DATABASE, PROCESS_STEPS } from "@/db/data";
 import { CalEmbed } from "./_components/cal-embed";
 
 export default function ServicesPage() {
-  const calendlyUrl =
-    siteConfig.meeting.meetingLink || "https://calendly.com/flexerrlabs/30min";
   const calLink =
-    siteConfig.meeting.calLink ||
-    (siteConfig.meeting.meetingLink?.includes("cal.com")
-      ? siteConfig.meeting.meetingLink
-      : "flexerlabs/15-mins-talk-with-flexerlabs");
+    "https://cal.com/flexerlabs/15-mins-discovery-call"
+  const calBookingUrl ="https://cal.com/flexerlabs/15-mins-discovery-call"
 
   return (
     <SubpageWrapper
@@ -20,7 +15,7 @@ export default function ServicesPage() {
       description="We partner with founders and product teams to ship AI automation, high-converting landing pages, and dependable mobile applications."
     >
       <section aria-labelledby="services-list-heading">
-        <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
+        <div className="mx-auto max-w-290 px-4 sm:px-6">
           <div className="border-x border-b border-slate-200/80 px-5 py-14 sm:px-8 sm:py-20">
             <h2 id="services-list-heading" className="sr-only">
               Service offerings
@@ -76,13 +71,13 @@ export default function ServicesPage() {
                     </div>
                     <div className="mt-5 flex flex-col gap-2.5 border-t border-slate-200/80 pt-4">
                       <Link
-                        href={calendlyUrl}
+                        href={calBookingUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Register for ${service.title} on Calendly`}
+                        aria-label={`Book ${service.title} on Cal.com`}
                         className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#173ca6] px-4 text-[14px] font-semibold text-white transition-colors hover:bg-[#1e47c2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e47c2]"
                       >
-                        <span>Register on Calendly</span>
+                        <span>Book on Cal.com</span>
                         <svg
                           viewBox="0 0 16 16"
                           fill="none"
